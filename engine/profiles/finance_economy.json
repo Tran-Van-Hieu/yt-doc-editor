@@ -1,0 +1,76 @@
+{
+  "genre": "finance_economy",
+  "display_name": "Finance, Markets & Macro Economy",
+  "provider_priority": [
+    "local_custom",
+    "pixabay_video",
+    "pexels",
+    "wikimedia_commons",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "clean_finance",
+  "default_mood": "science",
+  "default_ambience": "urban_finance",
+  "fallback_query": "financial district skyline business",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "business", "finance", "money",
+    "market", "economy", "corporate", "city", "modern", "view"
+  ],
+  "global_forbid_tags": [
+    "cartoon", "anime", "magic", "fantasy", "mermaid", "christmas", "halloween",
+    "bikini", "resort", "safari", "medieval", "knight", "ai generated", "wallpaper",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "fiction",
+    "sci-fi", "scifi", "cgi", "360", "carousel", "fairground", "amusement", "carnival"
+  ],
+  "setting_locks": {
+    "trading_floor": {
+      "color_grade": "clean_finance",
+      "ambience": "urban_finance",
+      "fallback_query": "stock exchange market ticker screen",
+      "require_any_tags": [
+        "stock", "market", "trading", "chart", "graph", "ticker", "exchange",
+        "finance", "financial", "screen", "data", "analytics", "currency"
+      ],
+      "forbid_tags": [
+        "beach", "forest", "farm", "medieval", "antique", "cartoon"
+      ]
+    },
+    "corporate_boardroom": {
+      "color_grade": "cinematic_neutral",
+      "ambience": "urban_finance",
+      "fallback_query": "corporate glass skyscraper office night",
+      "require_any_tags": [
+        "skyscraper", "office", "corporate", "city", "downtown", "financial",
+        "bank", "building", "business", "skyline", "architecture"
+      ],
+      "forbid_tags": [
+        "beach", "party", "festival", "concert", "cartoon"
+      ]
+    },
+    "global_supply_chain": {
+      "color_grade": "cinematic_neutral",
+      "ambience": "urban_finance",
+      "fallback_query": "cargo container ship port aerial",
+      "require_any_tags": [
+        "cargo", "container", "port", "shipping", "ship", "freight", "factory",
+        "warehouse", "logistics", "harbor", "crane", "truck"
+      ],
+      "forbid_tags": [
+        "resort", "bikini", "cruise", "party", "cartoon"
+      ]
+    },
+    "economic_crisis": {
+      "color_grade": "noir_mystery",
+      "ambience": "urban_finance",
+      "fallback_query": "empty dark city street rain night",
+      "require_any_tags": [
+        "city", "street", "night", "rain", "dark", "closed", "factory", "bank",
+        "downtown", "shadow", "urban", "alley"
+      ],
+      "forbid_tags": [
+        "happy", "smiling", "party", "celebration", "confetti", "resort", "cartoon"
+      ]
+    }
+  }
+}

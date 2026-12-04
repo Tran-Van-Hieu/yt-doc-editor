@@ -1,0 +1,88 @@
+{
+  "genre": "wildlife_nature",
+  "display_name": "Wildlife & Animal Kingdom Science",
+  "provider_priority": [
+    "local_custom",
+    "pixabay_video",
+    "pexels",
+    "wikimedia_commons",
+    "openverse",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "cold_abyss",
+  "default_mood": "science",
+  "default_ambience": "ocean_surface",
+  "fallback_query": "wildlife animal habitat documentary",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "animal", "wildlife", "nature",
+    "creature", "species", "earth", "life", "wild"
+  ],
+  "global_forbid_tags": [
+    "cartoon", "anime", "plush", "toy", "costume", "pet", "cat", "dog", "indoor",
+    "living room", "sofa", "city", "neon", "christmas", "party", "ai generated",
+    "wallpaper", "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "zoo cage", "circus"
+  ],
+  "setting_locks": {
+    "savanna_wild": {
+      "color_grade": "warm_historic",
+      "ambience": "ocean_surface",
+      "fallback_query": "african savanna wildlife lion elephant",
+      "require_any_tags": [
+        "savanna", "lion", "elephant", "cheetah", "zebra", "giraffe", "gazelle",
+        "grassland", "safari", "africa", "predator", "herd", "wildlife"
+      ],
+      "forbid_tags": [
+        "ocean", "underwater", "city", "cartoon", "indoor", "zoo"
+      ]
+    },
+    "rainforest_canopy": {
+      "color_grade": "science_crisp",
+      "ambience": "ocean_surface",
+      "fallback_query": "tropical rainforest jungle wildlife",
+      "require_any_tags": [
+        "rainforest", "jungle", "forest", "canopy", "bird", "monkey", "jaguar",
+        "frog", "reptile", "insect", "leaves", "wildlife", "amazon"
+      ],
+      "forbid_tags": [
+        "city", "traffic", "desert", "glacier", "cartoon"
+      ]
+    },
+    "deep_ocean": {
+      "color_grade": "cold_abyss",
+      "ambience": "deep_underwater",
+      "fallback_query": "deep sea marine wildlife underwater",
+      "require_any_tags": [
+        "underwater", "ocean", "marine", "whale", "shark", "octopus", "squid",
+        "coral", "fish", "reef", "jellyfish", "sea", "dive"
+      ],
+      "forbid_tags": [
+        "desert", "forest", "trees", "city", "traffic", "car", "airplane"
+      ]
+    },
+    "arctic_tundra": {
+      "color_grade": "cold_abyss",
+      "ambience": "ocean_surface",
+      "fallback_query": "arctic polar bear glacier wildlife",
+      "require_any_tags": [
+        "arctic", "antarctic", "polar", "penguin", "seal", "glacier", "snow",
+        "tundra", "wolf", "fox", "ice", "cold"
+      ],
+      "forbid_tags": [
+        "desert", "jungle", "palm", "beach", "resort", "city"
+      ]
+    },
+    "micro_nature": {
+      "color_grade": "science_crisp",
+      "ambience": "lab_hum",
+      "fallback_query": "macro insect biology microscope organism",
+      "require_any_tags": [
+        "macro", "insect", "beetle", "ant", "bee", "spider", "microscope",
+        "cell", "larva", "wing", "leaf", "nature"
+      ],
+      "forbid_tags": [
+        "city", "car", "airplane", "cartoon", "party"
+      ]
+    }
+  }
+}

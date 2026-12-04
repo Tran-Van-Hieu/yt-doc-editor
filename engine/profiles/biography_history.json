@@ -1,0 +1,77 @@
+{
+  "genre": "biography_history",
+  "display_name": "Historical Biography & Life Portrait",
+  "provider_priority": [
+    "local_custom",
+    "wikimedia_commons",
+    "internet_archive",
+    "openverse",
+    "pixabay_video",
+    "pexels",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "warm_historic",
+  "default_mood": "mystery",
+  "default_ambience": "historical_room",
+  "fallback_query": "historical portrait archive manuscript",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "life", "story", "biography",
+    "man", "woman", "history", "era", "legacy"
+  ],
+  "global_forbid_tags": [
+    "smartphone", "iphone", "selfie", "neon", "cyberpunk", "cartoon", "anime",
+    "influencer", "party", "bikini", "christmas", "ai generated", "wallpaper",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "stock businessman"
+  ],
+  "setting_locks": {
+    "portrait_archive": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "historical black and white portrait painting archive",
+      "require_any_tags": [
+        "portrait", "painting", "bust", "statue", "photograph", "archive",
+        "historic", "vintage", "leader", "scientist", "writer", "philosopher"
+      ],
+      "forbid_tags": [
+        "selfie", "smartphone", "neon", "cartoon", "cyberpunk"
+      ]
+    },
+    "era_cityscape": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "historic european street architecture monument",
+      "require_any_tags": [
+        "historic", "street", "cathedral", "palace", "university", "city",
+        "bridge", "architecture", "monument", "library", "square"
+      ],
+      "forbid_tags": [
+        "skyscraper neon", "cyberpunk", "nightclub", "selfie"
+      ]
+    },
+    "study_manuscript": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "handwritten letter antique book desk archive",
+      "require_any_tags": [
+        "manuscript", "letter", "book", "journal", "diary", "desk", "library",
+        "ink", "paper", "document", "signature", "newspaper"
+      ],
+      "forbid_tags": [
+        "laptop", "tablet", "smartphone", "neon", "cartoon"
+      ]
+    },
+    "legacy_monument": {
+      "color_grade": "noir_mystery",
+      "ambience": "historical_room",
+      "fallback_query": "marble monument museum memorial hall",
+      "require_any_tags": [
+        "monument", "memorial", "statue", "museum", "tomb", "temple",
+        "column", "hall", "heritage", "archive"
+      ],
+      "forbid_tags": [
+        "party", "resort", "beach", "cartoon", "selfie"
+      ]
+    }
+  }
+}

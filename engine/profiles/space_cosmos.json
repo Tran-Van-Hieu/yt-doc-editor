@@ -1,0 +1,65 @@
+{
+  "genre": "space_cosmos",
+  "display_name": "Space, Astronomy & Planetary Frontiers",
+  "provider_priority": [
+    "local_custom",
+    "nasa_media",
+    "wikimedia_commons",
+    "pixabay_video",
+    "pexels",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "noir_mystery",
+  "default_mood": "mystery",
+  "default_ambience": "space_drone",
+  "fallback_query": "deep space stars galaxy cosmos",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "space", "cosmos", "universe",
+    "planet", "star", "stars", "galaxy", "dark", "deep"
+  ],
+  "global_forbid_tags": [
+    "cartoon", "anime", "ufo", "alien", "costume", "party", "beach", "resort",
+    "forest", "trees", "car", "traffic", "christmas", "fireworks", "ai generated", "wallpaper",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "fantasy", "fiction",
+    "sci-fi", "scifi", "cgi", "360", "carousel", "fairground", "amusement", "carnival"
+  ],
+  "setting_locks": {
+    "deep_space": {
+      "color_grade": "noir_mystery",
+      "ambience": "space_drone",
+      "fallback_query": "hubble deep space nebula stars",
+      "require_any_tags": [
+        "space", "nebula", "galaxy", "stars", "cosmos", "universe", "hubble",
+        "webb", "supernova", "milky", "planet", "orbit"
+      ],
+      "forbid_tags": [
+        "trees", "forest", "beach", "city", "airplane", "cloud", "people"
+      ]
+    },
+    "planetary_surface": {
+      "color_grade": "cold_abyss",
+      "ambience": "space_drone",
+      "fallback_query": "mars moon craters planetary surface",
+      "require_any_tags": [
+        "mars", "moon", "lunar", "crater", "craters", "planet", "planetary",
+        "europa", "enceladus", "saturn", "jupiter", "nasa", "rover"
+      ],
+      "forbid_tags": [
+        "trees", "grass", "beach", "city", "car", "resort"
+      ]
+    },
+    "mission_control": {
+      "color_grade": "clean_finance",
+      "ambience": "lab_hum",
+      "fallback_query": "spacecraft telemetry dish telescope",
+      "require_any_tags": [
+        "spacecraft", "telescope", "satellite", "observatory", "rocket",
+        "launch", "antenna", "dish", "nasa", "orbit", "station"
+      ],
+      "forbid_tags": [
+        "beach", "party", "resort", "cartoon"
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "genre": "war_history",
+  "display_name": "War & Military History Documentary",
+  "provider_priority": [
+    "local_custom",
+    "wikimedia_commons",
+    "internet_archive",
+    "pixabay_video",
+    "pexels",
+    "openverse",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "noir_mystery",
+  "default_mood": "hook",
+  "default_ambience": "historical_room",
+  "fallback_query": "historical war archive military documentary",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "war", "battle", "army",
+    "military", "soldier", "soldiers", "history", "historic"
+  ],
+  "global_forbid_tags": [
+    "smartphone", "selfie", "neon", "cyberpunk", "gaming", "video game",
+    "airsoft", "paintball", "cosplay", "toy soldier", "lego", "cartoon", "anime",
+    "christmas", "party", "resort", "bikini", "ai generated", "wallpaper",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "confetti"
+  ],
+  "setting_locks": {
+    "battlefield_archive": {
+      "color_grade": "noir_mystery",
+      "ambience": "historical_room",
+      "fallback_query": "world war trench soldiers archival photo",
+      "require_any_tags": [
+        "war", "battle", "soldiers", "trench", "artillery", "infantry", "tank",
+        "ruins", "archive", "historical", "uniform", "regiment", "military"
+      ],
+      "forbid_tags": [
+        "gaming", "airsoft", "cartoon", "neon", "smartphone", "selfie"
+      ]
+    },
+    "tactical_map": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "vintage military topographic map compass",
+      "require_any_tags": [
+        "map", "topographic", "atlas", "border", "territory", "compass",
+        "strategy", "campaign", "terrain", "fortress"
+      ],
+      "forbid_tags": [
+        "cartoon", "gaming", "neon", "resort", "party"
+      ]
+    },
+    "naval_aerial": {
+      "color_grade": "cold_abyss",
+      "ambience": "ocean_surface",
+      "fallback_query": "historic battleship aircraft vintage archive",
+      "require_any_tags": [
+        "warship", "battleship", "navy", "fleet", "submarine", "aircraft",
+        "bomber", "carrier", "convoy", "radar", "ocean"
+      ],
+      "forbid_tags": [
+        "resort", "cruise", "yacht", "bikini", "cartoon", "toy"
+      ]
+    },
+    "homefront_press": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "vintage newspaper archive wartime press",
+      "require_any_tags": [
+        "newspaper", "press", "dispatch", "letter", "telegram", "factory",
+        "city", "historic", "archive", "ration", "speech"
+      ],
+      "forbid_tags": [
+        "smartphone", "laptop", "neon", "influencer", "selfie"
+      ]
+    }
+  }
+}

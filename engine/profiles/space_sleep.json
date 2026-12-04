@@ -1,0 +1,68 @@
+{
+  "genre": "space_sleep",
+  "display_name": "Space Exploration Sleep & Meditative Cosmos",
+  "pacing_mode": "sleep",
+  "max_shot_sec": 18.0,
+  "skip_rapid_hook_qc": true,
+  "min_hard_cut_pct": 0.0,
+  "provider_priority": [
+    "local_custom",
+    "nasa_media",
+    "wikimedia_commons",
+    "pixabay_video",
+    "pexels",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "noir_mystery",
+  "default_mood": "calm",
+  "default_ambience": "space_drone",
+  "fallback_query": "hubble deep space nebula stars calm",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "space", "cosmos", "universe",
+    "planet", "star", "stars", "galaxy", "dark", "deep", "sleep", "drift"
+  ],
+  "global_forbid_tags": [
+    "cartoon", "anime", "ufo", "alien", "costume", "party", "beach", "resort",
+    "traffic", "christmas", "fireworks", "ai generated", "wallpaper", "neon",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "fantasy", "fiction",
+    "sci-fi", "scifi", "cgi", "360", "carousel", "fairground", "amusement", "carnival",
+    "explosion", "strobe", "flash"
+  ],
+  "setting_locks": {
+    "deep_space": {
+      "color_grade": "noir_mystery",
+      "ambience": "space_drone",
+      "fallback_query": "hubble deep space nebula stars",
+      "require_any_tags": [
+        "space", "nebula", "galaxy", "stars", "cosmos", "universe", "hubble",
+        "webb", "supernova", "milky", "planet", "orbit"
+      ],
+      "forbid_tags": [
+        "trees", "forest", "beach", "city", "airplane", "cloud", "people", "explosion"
+      ]
+    },
+    "nebula_drift": {
+      "color_grade": "cold_abyss",
+      "ambience": "space_drone",
+      "fallback_query": "nasa cosmic cloud aurora nebula",
+      "require_any_tags": [
+        "nebula", "cosmic", "aurora", "starlight", "milky", "dust", "galaxy", "nasa"
+      ],
+      "forbid_tags": [
+        "city", "traffic", "people", "cartoon", "fireworks"
+      ]
+    },
+    "orbital_calm": {
+      "color_grade": "noir_mystery",
+      "ambience": "space_drone",
+      "fallback_query": "earth from space horizon orbit calm",
+      "require_any_tags": [
+        "earth", "orbit", "moon", "mars", "saturn", "jupiter", "horizon", "nasa", "planetary"
+      ],
+      "forbid_tags": [
+        "beach", "party", "city", "resort", "explosion"
+      ]
+    }
+  }
+}

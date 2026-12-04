@@ -1,0 +1,2386 @@
+{
+  "episodeId": "ep04_deep_ocean_20m",
+  "genre": "science_nature",
+  "title": "Why Deep Ocean Creatures Become More Terrifying the Deeper You Go",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 31053,
+  "beats": [
+    {
+      "id": 1,
+      "scene": "NaturalStockScene",
+      "text": "This fish has a completely transparent head—so it can stare straight through its own skull into the pitch-black abyss above.",
+      "speech_dur": 7.1878,
+      "pause_after": 0.44,
+      "start_sec": 0.0,
+      "end_sec": 7.6278,
+      "duration_sec": 7.6278,
+      "start_frame": 0,
+      "duration_frames": 229,
+      "sfx": "impact_hit",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_01.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 2,
+      "scene": "NaturalStockScene",
+      "text": "Down here, jaws unhinge wider than bodies, glowing lures bait prey from total darkness, and sixty-foot giants battle beneath two miles of water.",
+      "speech_dur": 8.4968,
+      "pause_after": 0.22,
+      "start_sec": 7.6278,
+      "end_sec": 16.3446,
+      "duration_sec": 8.7168,
+      "start_frame": 229,
+      "duration_frames": 261,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_02.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 3,
+      "scene": "NaturalStockScene",
+      "text": "Over eighty percent of Earth's seafloor remains unmapped—and every thousand meters you sink, light dies, temperatures drop near freezing, and pressure crushes steel.",
+      "speech_dur": 9.692,
+      "pause_after": 0.65,
+      "start_sec": 16.3446,
+      "end_sec": 26.6866,
+      "duration_sec": 10.342,
+      "start_frame": 490,
+      "duration_frames": 311,
+      "sfx": "riser",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_03.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 4,
+      "scene": "NaturalStockScene",
+      "text": "Yet life doesn't vanish in this hostile world. It mutates into something utterly alien.",
+      "speech_dur": 5.2151,
+      "pause_after": 0.8,
+      "start_sec": 26.6866,
+      "end_sec": 32.7017,
+      "duration_sec": 6.0151,
+      "start_frame": 801,
+      "duration_frames": 180,
+      "sfx": "sub_boom",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_04.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 5,
+      "scene": "NaturalStockScene",
+      "text": "From sunlit reefs down nearly eleven thousand meters to Challenger Deep, this is the real physics explaining why the deep ocean turns life into monsters.",
+      "speech_dur": 8.4139,
+      "pause_after": 1.05,
+      "start_sec": 32.7017,
+      "end_sec": 42.1656,
+      "duration_sec": 9.4639,
+      "start_frame": 981,
+      "duration_frames": 284,
+      "sfx": "bass_drop",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_05.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 6,
+      "scene": "ChapterCardScene",
+      "text": "",
+      "speech_dur": 0.0,
+      "pause_after": 0.8,
+      "start_sec": 42.1656,
+      "end_sec": 45.5656,
+      "duration_sec": 3.4,
+      "start_frame": 1265,
+      "duration_frames": 102,
+      "sfx": "sub_boom",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "partLabel": "PART 01",
+        "chapterTitle": "The Last Light",
+        "subtitle": "0 M — 1,000 M · OPTICAL FILTRATION & TWILIGHT"
+      }
+    },
+    {
+      "id": 7,
+      "scene": "NaturalStockScene",
+      "text": "Every ocean journey begins in the Epipelagic Zone, a sunlit ribbon of water stretching from the surface down to two hundred meters.",
+      "speech_dur": 7.3826,
+      "pause_after": 0.58,
+      "start_sec": 45.5656,
+      "end_sec": 53.5282,
+      "duration_sec": 7.9626,
+      "start_frame": 1367,
+      "duration_frames": 239,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_07.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 8,
+      "scene": "NaturalStockScene",
+      "text": "This narrow layer holds almost all the marine life humans ever see: coral reefs, sea turtles, dolphins, and fast-moving schools of tuna.",
+      "speech_dur": 8.0255,
+      "pause_after": 0.63,
+      "start_sec": 53.5282,
+      "end_sec": 62.1837,
+      "duration_sec": 8.6555,
+      "start_frame": 1606,
+      "duration_frames": 260,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_08.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 9,
+      "scene": "NaturalStockScene",
+      "text": "Sunlight pours through the surface, fueling microscopic phytoplankton that produce roughly half of the oxygen in the air you breathe.",
+      "speech_dur": 7.5013,
+      "pause_after": 0.68,
+      "start_sec": 62.1837,
+      "end_sec": 70.365,
+      "duration_sec": 8.1813,
+      "start_frame": 1866,
+      "duration_frames": 245,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_09.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 10,
+      "scene": "NaturalStockScene",
+      "text": "Because predators and prey can clearly see one another here, speed, camouflage, and bright colors rule survival.",
+      "speech_dur": 6.5219,
+      "pause_after": 0.48,
+      "start_sec": 70.365,
+      "end_sec": 77.3669,
+      "duration_sec": 7.0019,
+      "start_frame": 2111,
+      "duration_frames": 210,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_10.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 11,
+      "scene": "NaturalStockScene",
+      "text": "Sailfish slice through the water at speeds over one hundred kilometers per hour, while silver fish reflect light like mirrors to vanish against the glare.",
+      "speech_dur": 8.839,
+      "pause_after": 0.53,
+      "start_sec": 77.3669,
+      "end_sec": 86.7359,
+      "duration_sec": 9.369,
+      "start_frame": 2321,
+      "duration_frames": 281,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_11.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 12,
+      "scene": "NaturalStockScene",
+      "text": "But the ocean is not a clear pane of glass—it is a giant optical filter.",
+      "speech_dur": 4.1323,
+      "pause_after": 0.95,
+      "start_sec": 86.7359,
+      "end_sec": 91.8183,
+      "duration_sec": 5.0823,
+      "start_frame": 2602,
+      "duration_frames": 153,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_12.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 13,
+      "scene": "NaturalStockScene",
+      "text": "As white sunlight enters the water, water molecules immediately begin absorbing different wavelengths at different speeds.",
+      "speech_dur": 6.5173,
+      "pause_after": 0.8,
+      "start_sec": 91.8183,
+      "end_sec": 99.1356,
+      "duration_sec": 7.3173,
+      "start_frame": 2755,
+      "duration_frames": 219,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_13.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 14,
+      "scene": "LightSpectrumScene",
+      "text": "Red light carries the least energy and disappears first, completely absorbed within just fifteen meters of the surface.",
+      "speech_dur": 7.0449,
+      "pause_after": 0.68,
+      "start_sec": 99.1356,
+      "end_sec": 106.8605,
+      "duration_sec": 7.7249,
+      "start_frame": 2974,
+      "duration_frames": 232,
+      "sfx": "ui_tick",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "sourceLabel": "OPTICAL ABSORPTION"
+      }
+    },
+    {
+      "id": 15,
+      "scene": "NaturalStockScene",
+      "text": "Orange light fades next around thirty meters, followed by yellow near sixty meters, and green past one hundred meters.",
+      "speech_dur": 6.93,
+      "pause_after": 0.48,
+      "start_sec": 106.8605,
+      "end_sec": 114.2705,
+      "duration_sec": 7.41,
+      "start_frame": 3206,
+      "duration_frames": 222,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_15.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 16,
+      "scene": "NaturalStockScene",
+      "text": "Only high-energy blue light survives deep below the surface.",
+      "speech_dur": 3.4903,
+      "pause_after": 0.53,
+      "start_sec": 114.2705,
+      "end_sec": 118.2908,
+      "duration_sec": 4.0203,
+      "start_frame": 3428,
+      "duration_frames": 121,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_16.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 17,
+      "scene": "NaturalStockScene",
+      "text": "To our eyes, a bright crimson reef fish at twenty meters suddenly turns dull gray or black.",
+      "speech_dur": 5.3961,
+      "pause_after": 0.58,
+      "start_sec": 118.2908,
+      "end_sec": 124.2669,
+      "duration_sec": 5.9761,
+      "start_frame": 3549,
+      "duration_frames": 179,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_17.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 18,
+      "scene": "NaturalStockScene",
+      "text": "And that optical trick explains why countless deep-sea creatures evolved bright red skin—in total darkness or blue twilight, red becomes perfect invisibility.",
+      "speech_dur": 9.5063,
+      "pause_after": 0.95,
+      "start_sec": 124.2669,
+      "end_sec": 134.7232,
+      "duration_sec": 10.4563,
+      "start_frame": 3728,
+      "duration_frames": 314,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_18.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 19,
+      "scene": "NaturalStockScene",
+      "text": "Drop past two hundred meters, and you cross into the Mesopelagic Zone, better known as the Twilight Zone.",
+      "speech_dur": 6.0229,
+      "pause_after": 0.68,
+      "start_sec": 134.7232,
+      "end_sec": 141.4261,
+      "duration_sec": 6.7029,
+      "start_frame": 4042,
+      "duration_frames": 201,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_19.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 20,
+      "scene": "NaturalStockScene",
+      "text": "Here, less than one percent of surface sunlight remains, and photosynthesis becomes completely impossible.",
+      "speech_dur": 6.1178,
+      "pause_after": 0.48,
+      "start_sec": 141.4261,
+      "end_sec": 148.0238,
+      "duration_sec": 6.5978,
+      "start_frame": 4243,
+      "duration_frames": 198,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_20.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 21,
+      "scene": "NaturalStockScene",
+      "text": "With nowhere left to hide behind coral or kelp, animals turn their own bodies into glass.",
+      "speech_dur": 5.2397,
+      "pause_after": 0.53,
+      "start_sec": 148.0238,
+      "end_sec": 153.7935,
+      "duration_sec": 5.7697,
+      "start_frame": 4441,
+      "duration_frames": 173,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_21.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 22,
+      "scene": "NaturalStockScene",
+      "text": "Transparent jellyfish, siphonophores, and glass squids let whatever faint blue light exists pass straight through their tissues.",
+      "speech_dur": 7.4796,
+      "pause_after": 0.58,
+      "start_sec": 153.7935,
+      "end_sec": 161.8531,
+      "duration_sec": 8.0596,
+      "start_frame": 4614,
+      "duration_frames": 242,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_22.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 23,
+      "scene": "NaturalStockScene",
+      "text": "Others, like the hatchetfish, line their bellies with rows of glowing light organs called photophores.",
+      "speech_dur": 5.8587,
+      "pause_after": 0.63,
+      "start_sec": 161.8531,
+      "end_sec": 168.3417,
+      "duration_sec": 6.4887,
+      "start_frame": 4856,
+      "duration_frames": 194,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_23.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 24,
+      "scene": "NaturalStockScene",
+      "text": "By matching the exact brightness of the faint blue sky above them, they erase their own dark silhouettes from predators hunting below—a stealth strategy known as counter-illumination.",
+      "speech_dur": 10.4891,
+      "pause_after": 0.95,
+      "start_sec": 168.3417,
+      "end_sec": 179.7809,
+      "duration_sec": 11.4391,
+      "start_frame": 5050,
+      "duration_frames": 343,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_24.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 25,
+      "scene": "NaturalStockScene",
+      "text": "As dusk falls each evening, this Twilight Zone triggers the largest mass migration on planet Earth.",
+      "speech_dur": 5.9446,
+      "pause_after": 0.48,
+      "start_sec": 179.7809,
+      "end_sec": 186.2055,
+      "duration_sec": 6.4246,
+      "start_frame": 5393,
+      "duration_frames": 193,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_25.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 26,
+      "scene": "NaturalStockScene",
+      "text": "Called Diel Vertical Migration, trillions of fish, squid, krill, and crustaceans rise hundreds of meters toward the surface under the cover of night to feed on plankton.",
+      "speech_dur": 9.7045,
+      "pause_after": 0.53,
+      "start_sec": 186.2055,
+      "end_sec": 196.44,
+      "duration_sec": 10.2345,
+      "start_frame": 5586,
+      "duration_frames": 307,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_26.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 27,
+      "scene": "NaturalStockScene",
+      "text": "At dawn, the entire living cloud sinks back down into the dark before sunlit predators can pick them off.",
+      "speech_dur": 6.4555,
+      "pause_after": 0.58,
+      "start_sec": 196.44,
+      "end_sec": 203.4755,
+      "duration_sec": 7.0355,
+      "start_frame": 5893,
+      "duration_frames": 211,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_27.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 28,
+      "scene": "NaturalStockScene",
+      "text": "Sonar operators during World War Two were so baffled by this rising and falling wall of life that they mistook it for a moving false seafloor.",
+      "speech_dur": 8.2313,
+      "pause_after": 0.63,
+      "start_sec": 203.4755,
+      "end_sec": 212.3368,
+      "duration_sec": 8.8613,
+      "start_frame": 6104,
+      "duration_frames": 266,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_28.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 29,
+      "scene": "NaturalStockScene",
+      "text": "Some creatures waiting at the edge of the Twilight Zone, like the barreleye fish, look like science fiction prototypes.",
+      "speech_dur": 6.5518,
+      "pause_after": 0.68,
+      "start_sec": 212.3368,
+      "end_sec": 219.5686,
+      "duration_sec": 7.2318,
+      "start_frame": 6370,
+      "duration_frames": 217,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_29.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 30,
+      "scene": "NaturalStockScene",
+      "text": "Its entire forehead is a transparent, fluid-filled dome housing two glowing green tubular eyes.",
+      "speech_dur": 5.7919,
+      "pause_after": 0.95,
+      "start_sec": 219.5686,
+      "end_sec": 226.3105,
+      "duration_sec": 6.7419,
+      "start_frame": 6587,
+      "duration_frames": 202,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_30.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 31,
+      "scene": "NaturalStockScene",
+      "text": "Normally those eyes point straight up to spot silhouettes above, then rotate forward the moment it locks onto prey.",
+      "speech_dur": 6.4524,
+      "pause_after": 0.8,
+      "start_sec": 226.3105,
+      "end_sec": 233.5628,
+      "duration_sec": 7.2524,
+      "start_frame": 6789,
+      "duration_frames": 218,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_31.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 32,
+      "scene": "ChronosStatOverlay",
+      "text": "Yet two hundred to one thousand meters is only the prelude—because at one thousand meters, the last photon of sunlight finally dies.",
+      "speech_dur": 7.8669,
+      "pause_after": 1.05,
+      "start_sec": 233.5628,
+      "end_sec": 242.4797,
+      "duration_sec": 8.9169,
+      "start_frame": 7007,
+      "duration_frames": 267,
+      "sfx": "bass_drop",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_32.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "topText": "TOTAL DARKNESS BEGINS AT",
+        "bigNumber": "1,000",
+        "unit": "meters"
+      }
+    },
+    {
+      "id": 33,
+      "scene": "ChapterCardScene",
+      "text": "",
+      "speech_dur": 0.0,
+      "pause_after": 0.8,
+      "start_sec": 242.4797,
+      "end_sec": 245.8797,
+      "duration_sec": 3.4,
+      "start_frame": 7274,
+      "duration_frames": 102,
+      "sfx": "sub_boom",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "partLabel": "PART 02",
+        "chapterTitle": "The Midnight Warfare",
+        "subtitle": "1,000 M — 4,000 M · BIOLUMINESCENCE & AMBUSH"
+      }
+    },
+    {
+      "id": 34,
+      "scene": "NaturalStockScene",
+      "text": "At one thousand meters below sea level, you enter the Bathypelagic Zone—the Midnight Zone.",
+      "speech_dur": 5.4972,
+      "pause_after": 0.68,
+      "start_sec": 245.8797,
+      "end_sec": 252.057,
+      "duration_sec": 6.1772,
+      "start_frame": 7376,
+      "duration_frames": 186,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_34.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 35,
+      "scene": "NaturalStockScene",
+      "text": "From this point down to four thousand meters, there is no daylight, no seasons, and no sunset.",
+      "speech_dur": 5.4857,
+      "pause_after": 0.48,
+      "start_sec": 252.057,
+      "end_sec": 258.0226,
+      "duration_sec": 5.9657,
+      "start_frame": 7562,
+      "duration_frames": 179,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_35.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 36,
+      "scene": "NaturalStockScene",
+      "text": "Only one thousand meters of crushing black water separates this realm from the surface world, yet the physics of survival changes completely.",
+      "speech_dur": 8.4228,
+      "pause_after": 0.95,
+      "start_sec": 258.0226,
+      "end_sec": 267.3955,
+      "duration_sec": 9.3728,
+      "start_frame": 7741,
+      "duration_frames": 281,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_36.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 37,
+      "scene": "NaturalStockScene",
+      "text": "For every ten meters you descend, hydrostatic pressure climbs by roughly one atmosphere.",
+      "speech_dur": 5.2031,
+      "pause_after": 0.8,
+      "start_sec": 267.3955,
+      "end_sec": 273.3986,
+      "duration_sec": 6.0031,
+      "start_frame": 8022,
+      "duration_frames": 180,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_37.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 38,
+      "scene": "LineChartScene",
+      "text": "At one thousand meters, every square centimeter of tissue endures around one hundred atmospheres—about one hundred times the air pressure you feel right now.",
+      "speech_dur": 9.0949,
+      "pause_after": 0.63,
+      "start_sec": 273.3986,
+      "end_sec": 283.1235,
+      "duration_sec": 9.7249,
+      "start_frame": 8202,
+      "duration_frames": 292,
+      "sfx": "ui_tick",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "headline": "Hydrostatic Pressure vs. Ocean Depth",
+        "subtitle": "Ambient pressure increases by roughly 1 atmosphere every 10 meters of descent",
+        "unit": " atm",
+        "points": [
+          {
+            "year": "0 m",
+            "value": 1,
+            "label": "1 atm"
+          },
+          {
+            "year": "1,000 m",
+            "value": 100,
+            "label": "100 atm"
+          },
+          {
+            "year": "4,000 m",
+            "value": 400,
+            "label": "400 atm"
+          },
+          {
+            "year": "10,935 m",
+            "value": 1086,
+            "label": "1,086 atm"
+          }
+        ],
+        "annotation": "Crushing abyssal load",
+        "source": "NOAA Ocean Exploration"
+      }
+    },
+    {
+      "id": 39,
+      "scene": "NaturalStockScene",
+      "text": "Water temperatures hover near four degrees Celsius, and meals become extraordinarily rare.",
+      "speech_dur": 5.5725,
+      "pause_after": 0.68,
+      "start_sec": 283.1235,
+      "end_sec": 289.3759,
+      "duration_sec": 6.2525,
+      "start_frame": 8494,
+      "duration_frames": 187,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_39.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 40,
+      "scene": "NaturalStockScene",
+      "text": "In this dark desert, chasing prey wastes precious calories that a predator may never recover.",
+      "speech_dur": 5.6417,
+      "pause_after": 0.48,
+      "start_sec": 289.3759,
+      "end_sec": 295.4976,
+      "duration_sec": 6.1217,
+      "start_frame": 8681,
+      "duration_frames": 184,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_40.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 41,
+      "scene": "NaturalStockScene",
+      "text": "So evolution replaced speed with patience, traps, and terrifying efficiency.",
+      "speech_dur": 4.5314,
+      "pause_after": 0.53,
+      "start_sec": 295.4976,
+      "end_sec": 300.559,
+      "duration_sec": 5.0614,
+      "start_frame": 8865,
+      "duration_frames": 152,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_41.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 42,
+      "scene": "NaturalStockScene",
+      "text": "Meet the deep-sea anglerfish—not the giant monster shown in cartoons, as most females measure only ten to twenty centimeters—but one of the deadliest ambush hunters in nature.",
+      "speech_dur": 10.1019,
+      "pause_after": 0.95,
+      "start_sec": 300.559,
+      "end_sec": 311.6109,
+      "duration_sec": 11.0519,
+      "start_frame": 9017,
+      "duration_frames": 331,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_42.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 43,
+      "scene": "NaturalStockScene",
+      "text": "A fleshy rod sprouts from its forehead, tipped with a glowing lure packed with symbiotic bioluminescent bacteria.",
+      "speech_dur": 6.7332,
+      "pause_after": 0.63,
+      "start_sec": 311.6109,
+      "end_sec": 318.9741,
+      "duration_sec": 7.3632,
+      "start_frame": 9348,
+      "duration_frames": 221,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_43.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 44,
+      "scene": "NaturalStockScene",
+      "text": "Motionless in pitch darkness, the anglerfish twitches that cold blue light until a curious fish drifts within millimeters of its teeth.",
+      "speech_dur": 8.1404,
+      "pause_after": 0.68,
+      "start_sec": 318.9741,
+      "end_sec": 327.7945,
+      "duration_sec": 8.8204,
+      "start_frame": 9569,
+      "duration_frames": 265,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_44.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 45,
+      "scene": "NaturalStockScene",
+      "text": "Its mouth snaps open in milliseconds, creating suction that pulls prey straight into a stomach capable of stretching to twice its normal size.",
+      "speech_dur": 8.4111,
+      "pause_after": 0.48,
+      "start_sec": 327.7945,
+      "end_sec": 336.6856,
+      "duration_sec": 8.8911,
+      "start_frame": 9834,
+      "duration_frames": 267,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_45.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 46,
+      "scene": "NaturalStockScene",
+      "text": "Even reproduction in the Midnight Zone became extreme: tiny male anglerfish, unable to survive alone for long, latch onto a much larger female with their teeth, fuse their bloodstreams together, and spend the rest of their lives supplying sperm on demand.",
+      "speech_dur": 14.9892,
+      "pause_after": 0.53,
+      "start_sec": 336.6856,
+      "end_sec": 352.2048,
+      "duration_sec": 15.5192,
+      "start_frame": 10101,
+      "duration_frames": 465,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_46.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 47,
+      "scene": "NaturalStockScene",
+      "text": "Other predators don't wait with lures—they become living bear traps.",
+      "speech_dur": 3.9914,
+      "pause_after": 0.58,
+      "start_sec": 352.2048,
+      "end_sec": 356.7762,
+      "duration_sec": 4.5714,
+      "start_frame": 10566,
+      "duration_frames": 137,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_47.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 48,
+      "scene": "NaturalStockScene",
+      "text": "The viperfish carries needle-like fangs so long they curve backward over its own eyes when its jaws slam shut.",
+      "speech_dur": 6.6967,
+      "pause_after": 0.95,
+      "start_sec": 356.7762,
+      "end_sec": 364.4229,
+      "duration_sec": 7.6467,
+      "start_frame": 10703,
+      "duration_frames": 230,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_48.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 49,
+      "scene": "NaturalStockScene",
+      "text": "Its first vertebra acts like a shock absorber so its neck doesn't snap from the violence of its own strike.",
+      "speech_dur": 6.6342,
+      "pause_after": 0.68,
+      "start_sec": 364.4229,
+      "end_sec": 371.7371,
+      "duration_sec": 7.3142,
+      "start_frame": 10933,
+      "duration_frames": 219,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_49.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 50,
+      "scene": "NaturalStockScene",
+      "text": "Even stranger is the black swallower, a slender fish barely twenty-five centimeters long that can unhinge its jaw and swallow prey more than twice its length and ten times its weight.",
+      "speech_dur": 10.5602,
+      "pause_after": 0.48,
+      "start_sec": 371.7371,
+      "end_sec": 382.7773,
+      "duration_sec": 11.0402,
+      "start_frame": 11152,
+      "duration_frames": 331,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_50.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 51,
+      "scene": "NaturalStockScene",
+      "text": "Occasionally, a black swallower swallows a meal so huge that bacteria decompose the prey inside its stomach before digestion finishes, inflating the predator with gas and floating it helplessly to the surface.",
+      "speech_dur": 12.4717,
+      "pause_after": 0.53,
+      "start_sec": 382.7773,
+      "end_sec": 395.779,
+      "duration_sec": 13.0017,
+      "start_frame": 11483,
+      "duration_frames": 390,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_51.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 52,
+      "scene": "NaturalStockScene",
+      "text": "And yet the Midnight Zone isn't ruled only by small ambush fish—it is also the battleground of true titans.",
+      "speech_dur": 5.9663,
+      "pause_after": 0.58,
+      "start_sec": 395.779,
+      "end_sec": 402.3252,
+      "duration_sec": 6.5463,
+      "start_frame": 11873,
+      "duration_frames": 197,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_52.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 53,
+      "scene": "NaturalStockScene",
+      "text": "Deep-diving sperm whales plunge more than two thousand meters on a single breath, holding their heartbeats down to conserve oxygen while scanning the blackness with biological sonar clicks loud enough to stun prey.",
+      "speech_dur": 12.6529,
+      "pause_after": 0.63,
+      "start_sec": 402.3252,
+      "end_sec": 415.6081,
+      "duration_sec": 13.2829,
+      "start_frame": 12070,
+      "duration_frames": 398,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_53.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 54,
+      "scene": "NaturalStockScene",
+      "text": "In that freezing dark, sperm whales hunt one of the most elusive monsters on Earth: the giant squid, Architeuthis, stretching up to thirteen meters long with eyes the size of dinner plates.",
+      "speech_dur": 11.3585,
+      "pause_after": 0.95,
+      "start_sec": 415.6081,
+      "end_sec": 427.9166,
+      "duration_sec": 12.3085,
+      "start_frame": 12468,
+      "duration_frames": 369,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_54.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 55,
+      "scene": "NaturalStockScene",
+      "text": "Those colossal eyes aren't meant for admiring scenery—they evolved to detect the faintest bioluminescent flash triggered when a whale swims through glowing plankton.",
+      "speech_dur": 9.893,
+      "pause_after": 0.48,
+      "start_sec": 427.9166,
+      "end_sec": 438.2896,
+      "duration_sec": 10.373,
+      "start_frame": 12837,
+      "duration_frames": 312,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_55.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 56,
+      "scene": "NaturalStockScene",
+      "text": "Whalers and marine biologists have pulled giant squid beaks from sperm whale stomachs and found saucer-sized sucker scars etched permanently across the whales' heads.",
+      "speech_dur": 10.0823,
+      "pause_after": 0.8,
+      "start_sec": 438.2896,
+      "end_sec": 449.172,
+      "duration_sec": 10.8823,
+      "start_frame": 13149,
+      "duration_frames": 326,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_56.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 57,
+      "scene": "ChronosStatOverlay",
+      "text": "Down in the Midnight Zone, visibility is almost zero, yet nearly eighty percent of creatures manufacture their own chemical light.",
+      "speech_dur": 7.4442,
+      "pause_after": 0.58,
+      "start_sec": 449.172,
+      "end_sec": 457.1962,
+      "duration_sec": 8.0242,
+      "start_frame": 13475,
+      "duration_frames": 241,
+      "sfx": "ui_tick",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_57.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "topText": "DEEP CREATURES MAKING LIGHT",
+        "bigNumber": "76",
+        "unit": "%"
+      }
+    },
+    {
+      "id": 58,
+      "scene": "NaturalStockScene",
+      "text": "Some flash blinding blue clouds to startle attackers; others, like the deep-sea dragonfish, produce rare red light beneath their eyes—a secret sniper beam that illuminates prey invisible to everyone else.",
+      "speech_dur": 11.9892,
+      "pause_after": 1.05,
+      "start_sec": 457.1962,
+      "end_sec": 470.2354,
+      "duration_sec": 13.0392,
+      "start_frame": 13716,
+      "duration_frames": 391,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_58.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 59,
+      "scene": "ChapterCardScene",
+      "text": "",
+      "speech_dur": 0.0,
+      "pause_after": 0.8,
+      "start_sec": 470.2354,
+      "end_sec": 473.6354,
+      "duration_sec": 3.4,
+      "start_frame": 14107,
+      "duration_frames": 102,
+      "sfx": "sub_boom",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "partLabel": "PART 03",
+        "chapterTitle": "The Abyssal Gates",
+        "subtitle": "4,000 M — 7,760 M · GIGANTISM & DEEP CURRENTS"
+      }
+    },
+    {
+      "id": 60,
+      "scene": "NaturalStockScene",
+      "text": "Four thousand meters down, the Midnight Zone gives way to the Abyssopelagic Zone—the Abyss—covering more than half of our entire planet's solid crust.",
+      "speech_dur": 8.8425,
+      "pause_after": 0.95,
+      "start_sec": 473.6354,
+      "end_sec": 483.4279,
+      "duration_sec": 9.7925,
+      "start_frame": 14209,
+      "duration_frames": 294,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_60.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 61,
+      "scene": "NaturalStockScene",
+      "text": "Down here, pressure reaches four hundred to six hundred atmospheres, temperatures drop between zero and three degrees Celsius, and food is scarce beyond human imagination.",
+      "speech_dur": 9.5019,
+      "pause_after": 0.53,
+      "start_sec": 483.4279,
+      "end_sec": 493.4598,
+      "duration_sec": 10.0319,
+      "start_frame": 14503,
+      "duration_frames": 301,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_61.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 62,
+      "scene": "NaturalStockScene",
+      "text": "Everything alive in the Abyss depends on a slow, ghostly drizzle drifting down from the surface miles above: Marine Snow.",
+      "speech_dur": 7.0439,
+      "pause_after": 0.58,
+      "start_sec": 493.4598,
+      "end_sec": 501.0837,
+      "duration_sec": 7.6239,
+      "start_frame": 14804,
+      "duration_frames": 229,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_62.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 63,
+      "scene": "NaturalStockScene",
+      "text": "Made of dead plankton, scales, fecal pellets, and decaying organic dust, a single flake of marine snow can take weeks to sink to the abyssal plain.",
+      "speech_dur": 8.519,
+      "pause_after": 0.63,
+      "start_sec": 501.0837,
+      "end_sec": 510.2327,
+      "duration_sec": 9.149,
+      "start_frame": 15033,
+      "duration_frames": 274,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_63.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 64,
+      "scene": "NaturalStockScene",
+      "text": "Only about one to three percent of the food produced at the sunlit surface ever survives the journey down.",
+      "speech_dur": 6.1028,
+      "pause_after": 0.68,
+      "start_sec": 510.2327,
+      "end_sec": 517.0156,
+      "duration_sec": 6.7828,
+      "start_frame": 15307,
+      "duration_frames": 203,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_64.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 65,
+      "scene": "NaturalStockScene",
+      "text": "To catch every crumb, abyssal animals slow their metabolisms down to a crawl—some deep-sea sharks, like the Greenland shark, cruise slowly through freezing water for centuries, living over three hundred to four hundred years.",
+      "speech_dur": 12.9877,
+      "pause_after": 0.48,
+      "start_sec": 517.0156,
+      "end_sec": 530.4832,
+      "duration_sec": 13.4677,
+      "start_frame": 15510,
+      "duration_frames": 404,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_65.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 66,
+      "scene": "NaturalStockScene",
+      "text": "Curiously, many invertebrates do the exact opposite of shrinking in this starving desert: they grow huge.",
+      "speech_dur": 6.2304,
+      "pause_after": 0.95,
+      "start_sec": 530.4832,
+      "end_sec": 537.6637,
+      "duration_sec": 7.1804,
+      "start_frame": 15914,
+      "duration_frames": 216,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_66.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 67,
+      "scene": "NaturalStockScene",
+      "text": "Known as Deep-Sea Gigantism, cold temperatures slow cell growth while increasing cell size and lifespan, turning ordinary shallow-water cousins into armored giants.",
+      "speech_dur": 9.736,
+      "pause_after": 0.58,
+      "start_sec": 537.6637,
+      "end_sec": 547.9797,
+      "duration_sec": 10.316,
+      "start_frame": 16130,
+      "duration_frames": 309,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_67.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 68,
+      "scene": "NaturalStockScene",
+      "text": "Tiny pillbugs you find under garden rocks evolve down here into Bathynomus giganteus—giant isopods the size of footballs that can survive more than four years without eating a single bite.",
+      "speech_dur": 11.2323,
+      "pause_after": 0.63,
+      "start_sec": 547.9797,
+      "end_sec": 559.842,
+      "duration_sec": 11.8623,
+      "start_frame": 16439,
+      "duration_frames": 356,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_68.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 69,
+      "scene": "NaturalStockScene",
+      "text": "Japanese spider crabs reach leg spans over three point seven meters, and sea spiders grow as wide as dinner plates.",
+      "speech_dur": 6.5639,
+      "pause_after": 0.68,
+      "start_sec": 559.842,
+      "end_sec": 567.0859,
+      "duration_sec": 7.2439,
+      "start_frame": 16795,
+      "duration_frames": 218,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_69.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 70,
+      "scene": "NaturalStockScene",
+      "text": "Yet the Abyss is not a flat, lifeless parking lot—it is scarred by tectonic canyons deeper than anything on land.",
+      "speech_dur": 6.5379,
+      "pause_after": 0.8,
+      "start_sec": 567.0859,
+      "end_sec": 574.4237,
+      "duration_sec": 7.3379,
+      "start_frame": 17013,
+      "duration_frames": 220,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_70.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 71,
+      "scene": "SatelliteMapScene",
+      "text": "Right between Brazil and West Africa, hidden beneath miles of open Atlantic water, lies one of the most dramatic examples on Earth: the Romanche Trench.",
+      "speech_dur": 9.0568,
+      "pause_after": 0.53,
+      "start_sec": 574.4237,
+      "end_sec": 584.0105,
+      "duration_sec": 9.5868,
+      "start_frame": 17233,
+      "duration_frames": 287,
+      "sfx": "ui_tick",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_71.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomMode": "wide",
+        "showLine": true,
+        "showCurrentArrow": false,
+        "sourceLabel": "SOURCE: NASA · NOAA"
+      }
+    },
+    {
+      "id": 72,
+      "scene": "NaturalStockScene",
+      "text": "Part of the Mid-Atlantic Ridge fracture system, this colossal fault offsets the ridge by roughly nine hundred fifty kilometers and plunges seven thousand seven hundred sixty meters below sea level.",
+      "speech_dur": 10.9364,
+      "pause_after": 0.95,
+      "start_sec": 584.0105,
+      "end_sec": 595.8969,
+      "duration_sec": 11.8864,
+      "start_frame": 17520,
+      "duration_frames": 357,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_72.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 73,
+      "scene": "NaturalStockScene",
+      "text": "Without this single deep fracture cutting between South America and Africa, global ocean circulation would look completely different.",
+      "speech_dur": 6.979,
+      "pause_after": 0.8,
+      "start_sec": 595.8969,
+      "end_sec": 603.6759,
+      "duration_sec": 7.779,
+      "start_frame": 17877,
+      "duration_frames": 233,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_73.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 74,
+      "scene": "SatelliteMapScene",
+      "text": "Dense, freezing Antarctic Bottom Water pours through the Romanche Trench from the western Atlantic basins into the eastern basins, acting as a hidden conveyor belt that helps regulate Earth's climate.",
+      "speech_dur": 11.771,
+      "pause_after": 0.8,
+      "start_sec": 603.6759,
+      "end_sec": 616.2469,
+      "duration_sec": 12.571,
+      "start_frame": 18110,
+      "duration_frames": 377,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_74.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomMode": "close",
+        "showLine": true,
+        "showCurrentArrow": true,
+        "sourceLabel": "SOURCE: NASA · NOAA"
+      }
+    },
+    {
+      "id": 75,
+      "scene": "SonarScanScene",
+      "text": "At the floor of such trenches, pressure exceeds seven hundred seventy atmospheres, and multibeam sonar ships cruising miles above are our only eyes into the topography below.",
+      "speech_dur": 10.4076,
+      "pause_after": 0.48,
+      "start_sec": 616.2469,
+      "end_sec": 627.1345,
+      "duration_sec": 10.8876,
+      "start_frame": 18487,
+      "duration_frames": 327,
+      "sfx": "ui_tick",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_75.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "sourceLabel": "SOURCE: NOAA · GEBCO"
+      }
+    },
+    {
+      "id": 76,
+      "scene": "NaturalStockScene",
+      "text": "Wait long enough on the muddy abyssal floor, and you realize why predators down here look like nightmares: when an entire whale carcass sinks to the bottom—a phenomenon called a whale fall—it creates an oasis that sustains hagfish, sleeper sharks, crabs, and bone-eating worms for fifty years.",
+      "speech_dur": 16.7091,
+      "pause_after": 1.05,
+      "start_sec": 627.1345,
+      "end_sec": 644.8936,
+      "duration_sec": 17.7591,
+      "start_frame": 18814,
+      "duration_frames": 533,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_76.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 77,
+      "scene": "ChapterCardScene",
+      "text": "",
+      "speech_dur": 0.0,
+      "pause_after": 0.8,
+      "start_sec": 644.8936,
+      "end_sec": 648.2936,
+      "duration_sec": 3.4,
+      "start_frame": 19347,
+      "duration_frames": 102,
+      "sfx": "sub_boom",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "partLabel": "PART 04",
+        "chapterTitle": "The Fire at the Bottom",
+        "subtitle": "2,500 M+ · HYDROTHERMAL VENTS & CHEMOSYNTHESIS"
+      }
+    },
+    {
+      "id": 78,
+      "scene": "NaturalStockScene",
+      "text": "For centuries, scientists assumed all life on Earth depended directly or indirectly on sunlight.",
+      "speech_dur": 5.8048,
+      "pause_after": 0.95,
+      "start_sec": 648.2936,
+      "end_sec": 655.0484,
+      "duration_sec": 6.7548,
+      "start_frame": 19449,
+      "duration_frames": 202,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_78.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 79,
+      "scene": "NaturalStockScene",
+      "text": "Without photons hitting leaves or ocean algae, nothing could produce food.",
+      "speech_dur": 4.5186,
+      "pause_after": 0.68,
+      "start_sec": 655.0484,
+      "end_sec": 660.247,
+      "duration_sec": 5.1986,
+      "start_frame": 19651,
+      "duration_frames": 156,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_79.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 80,
+      "scene": "NaturalStockScene",
+      "text": "That iron rule shattered in nineteen seventy-seven, when researchers aboard the submersible Alvin explored the Galapagos Rift more than two thousand five hundred meters down.",
+      "speech_dur": 10.2424,
+      "pause_after": 0.48,
+      "start_sec": 660.247,
+      "end_sec": 670.9694,
+      "duration_sec": 10.7224,
+      "start_frame": 19807,
+      "duration_frames": 322,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_80.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 81,
+      "scene": "NaturalStockScene",
+      "text": "They expected barren volcanic basalt. Instead, they stumbled upon underwater chimneys belching pitch-black clouds of superheated fluid into near-freezing water—and thriving ecosystems packed around them.",
+      "speech_dur": 12.6619,
+      "pause_after": 0.8,
+      "start_sec": 670.9694,
+      "end_sec": 684.4313,
+      "duration_sec": 13.4619,
+      "start_frame": 20129,
+      "duration_frames": 404,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_81.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 82,
+      "scene": "ChronosStatOverlay",
+      "text": "Called hydrothermal vents, or black smokers, these volcanic fissures form where cold seawater seeps deep into cracks in Earth's crust, heats up near molten magma, and shoots back out at temperatures reaching three hundred fifty to four hundred degrees Celsius.",
+      "speech_dur": 15.1213,
+      "pause_after": 0.8,
+      "start_sec": 684.4313,
+      "end_sec": 700.3526,
+      "duration_sec": 15.9213,
+      "start_frame": 20533,
+      "duration_frames": 478,
+      "sfx": "bass_drop",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_82.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "topText": "HYDROTHERMAL VENT FLUID",
+        "bigNumber": "400",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": 83,
+      "scene": "NaturalStockScene",
+      "text": "Why doesn't four-hundred-degree water instantly boil into steam? Because crushing deep-ocean pressure keeps it liquid even far past normal boiling point.",
+      "speech_dur": 9.1758,
+      "pause_after": 0.63,
+      "start_sec": 700.3526,
+      "end_sec": 710.1584,
+      "duration_sec": 9.8058,
+      "start_frame": 21011,
+      "duration_frames": 294,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_83.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 84,
+      "scene": "NaturalStockScene",
+      "text": "And inside those toxic plumes rich in hydrogen sulfide—a gas lethal to humans—specialized microbes achieve something revolutionary: chemosynthesis.",
+      "speech_dur": 9.1315,
+      "pause_after": 0.95,
+      "start_sec": 710.1584,
+      "end_sec": 720.24,
+      "duration_sec": 10.0815,
+      "start_frame": 21305,
+      "duration_frames": 302,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_84.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 85,
+      "scene": "NaturalStockScene",
+      "text": "Instead of harvesting sunlight, bacteria oxidize toxic chemicals pouring out of Earth's interior to manufacture sugar and fuel an entire food web in total darkness.",
+      "speech_dur": 9.6176,
+      "pause_after": 0.48,
+      "start_sec": 720.24,
+      "end_sec": 730.3375,
+      "duration_sec": 10.0976,
+      "start_frame": 21607,
+      "duration_frames": 303,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_85.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 86,
+      "scene": "NaturalStockScene",
+      "text": "Towering above the vents stand clusters of giant tube worms, Riftia pachyptila, growing over two meters tall without a mouth, a stomach, or a digestive tract.",
+      "speech_dur": 9.3475,
+      "pause_after": 0.53,
+      "start_sec": 730.3375,
+      "end_sec": 740.215,
+      "duration_sec": 9.8775,
+      "start_frame": 21910,
+      "duration_frames": 296,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_86.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 87,
+      "scene": "NaturalStockScene",
+      "text": "Their bright red plumes absorb oxygen and hydrogen sulfide from the water and feed them directly to billions of symbiotic bacteria packed inside their bodies.",
+      "speech_dur": 9.3652,
+      "pause_after": 0.58,
+      "start_sec": 740.215,
+      "end_sec": 750.1603,
+      "duration_sec": 9.9452,
+      "start_frame": 22206,
+      "duration_frames": 299,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_87.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 88,
+      "scene": "NaturalStockScene",
+      "text": "Blind white vent shrimp swarm around the scalding nozzles, sensing faint infrared heat glow instead of light, while pale crabs graze on bacterial mats like cattle in an alien pasture.",
+      "speech_dur": 10.5203,
+      "pause_after": 0.63,
+      "start_sec": 750.1603,
+      "end_sec": 761.3105,
+      "duration_sec": 11.1503,
+      "start_frame": 22505,
+      "duration_frames": 334,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_88.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 89,
+      "scene": "NaturalStockScene",
+      "text": "Even stranger is the scaly-foot gastropod discovered near Indian Ocean hydrothermal vents—a deep-sea snail that builds its shell and foot scales out of real iron sulfide minerals, creating biological metal armor that magnets can literally attract.",
+      "speech_dur": 14.9069,
+      "pause_after": 0.68,
+      "start_sec": 761.3105,
+      "end_sec": 776.8975,
+      "duration_sec": 15.5869,
+      "start_frame": 22839,
+      "duration_frames": 468,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_89.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 90,
+      "scene": "NaturalStockScene",
+      "text": "Hydrothermal vents proved a profound truth: life does not require the Sun—only water, rock, and raw chemical energy.",
+      "speech_dur": 6.9075,
+      "pause_after": 1.05,
+      "start_sec": 776.8975,
+      "end_sec": 784.8549,
+      "duration_sec": 7.9575,
+      "start_frame": 23307,
+      "duration_frames": 239,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_90.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 91,
+      "scene": "ChapterCardScene",
+      "text": "",
+      "speech_dur": 0.0,
+      "pause_after": 0.8,
+      "start_sec": 784.8549,
+      "end_sec": 788.2549,
+      "duration_sec": 3.4,
+      "start_frame": 23546,
+      "duration_frames": 102,
+      "sfx": "sub_boom",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "partLabel": "PART 05",
+        "chapterTitle": "The Hadal Limit",
+        "subtitle": "6,000 M — 10,935 M · CHALLENGER DEEP & TMAO"
+      }
+    },
+    {
+      "id": 92,
+      "scene": "NaturalStockScene",
+      "text": "Now sink past six thousand meters, and you leave the open abyssal plains behind for the Hadal Zone—the narrow, V-shaped ocean trenches carved where one tectonic plate slides violently beneath another.",
+      "speech_dur": 11.7746,
+      "pause_after": 0.58,
+      "start_sec": 788.2549,
+      "end_sec": 800.6095,
+      "duration_sec": 12.3546,
+      "start_frame": 23648,
+      "duration_frames": 370,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_92.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 93,
+      "scene": "NaturalStockScene",
+      "text": "Named after Hades, the Greek god of the underworld, the Hadal Zone makes up less than two percent of the seafloor, yet holds the deepest and most unforgiving environments on Earth.",
+      "speech_dur": 10.0847,
+      "pause_after": 0.8,
+      "start_sec": 800.6095,
+      "end_sec": 811.4943,
+      "duration_sec": 10.8847,
+      "start_frame": 24018,
+      "duration_frames": 327,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_93.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 94,
+      "scene": "ChronosStatOverlay",
+      "text": "The undisputed abyss lies in the western Pacific: the Mariana Trench, reaching its lowest point at Challenger Deep—ten thousand nine hundred thirty-five meters below the waves.",
+      "speech_dur": 10.1018,
+      "pause_after": 0.8,
+      "start_sec": 811.4943,
+      "end_sec": 822.3961,
+      "duration_sec": 10.9018,
+      "start_frame": 24345,
+      "duration_frames": 327,
+      "sfx": "bass_drop",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_94.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "topText": "CHALLENGER DEEP MAX DEPTH",
+        "bigNumber": "10,935",
+        "unit": "meters"
+      }
+    },
+    {
+      "id": 95,
+      "scene": "DepthCrossSectionScene",
+      "text": "To grasp that scale, drop Mount Everest—standing eight thousand eight hundred forty-nine meters tall—straight down onto Challenger Deep's floor, and its snowy peak would still sit more than two kilometers underwater.",
+      "speech_dur": 12.1266,
+      "pause_after": 0.8,
+      "start_sec": 822.3961,
+      "end_sec": 835.3227,
+      "duration_sec": 12.9266,
+      "start_frame": 24672,
+      "duration_frames": 388,
+      "sfx": "bass_drop",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "sourceLabel": "SOURCE: GEBCO · NOAA",
+        "trenchName": "CHALLENGER DEEP",
+        "trenchDepthMeters": 10935,
+        "compareName": "MT. EVEREST",
+        "compareHeightMeters": 8849
+      }
+    },
+    {
+      "id": 96,
+      "scene": "NaturalStockScene",
+      "text": "Here, hydrostatic pressure hits roughly one thousand eighty-six atmospheres—equivalent to stacking fifty jumbo jets on top of a single human body, or more than one metric ton pressing on every square centimeter.",
+      "speech_dur": 12.6133,
+      "pause_after": 0.95,
+      "start_sec": 835.3227,
+      "end_sec": 848.886,
+      "duration_sec": 13.5633,
+      "start_frame": 25060,
+      "duration_frames": 407,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_96.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 97,
+      "scene": "NaturalStockScene",
+      "text": "Even titanium submarines groan and contract slightly as they descend into this crushing dark.",
+      "speech_dur": 5.7691,
+      "pause_after": 0.58,
+      "start_sec": 848.886,
+      "end_sec": 855.2351,
+      "duration_sec": 6.3491,
+      "start_frame": 25467,
+      "duration_frames": 190,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_97.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 98,
+      "scene": "NaturalStockScene",
+      "text": "At these pressures, ordinary proteins fold inside out and rigid cell membranes freeze solid like butter in a refrigerator.",
+      "speech_dur": 7.2982,
+      "pause_after": 0.63,
+      "start_sec": 855.2351,
+      "end_sec": 863.1633,
+      "duration_sec": 7.9282,
+      "start_frame": 25657,
+      "duration_frames": 238,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_98.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 99,
+      "scene": "NaturalStockScene",
+      "text": "Yet somehow, fish still swim in the upper Hadal Zone—just not all the way to the bottom.",
+      "speech_dur": 5.1043,
+      "pause_after": 0.8,
+      "start_sec": 863.1633,
+      "end_sec": 869.0675,
+      "duration_sec": 5.9043,
+      "start_frame": 25895,
+      "duration_frames": 177,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_99.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 100,
+      "scene": "ChronosStatOverlay",
+      "text": "Marine biologists noticed a startling pattern: below roughly eight thousand four hundred meters, bony fish completely vanish.",
+      "speech_dur": 7.2186,
+      "pause_after": 0.48,
+      "start_sec": 869.0675,
+      "end_sec": 876.7661,
+      "duration_sec": 7.6986,
+      "start_frame": 26072,
+      "duration_frames": 231,
+      "sfx": "ui_tick",
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_100.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "topText": "BIOCHEMICAL LIMIT FOR FISH",
+        "bigNumber": "8,400",
+        "unit": "meters"
+      }
+    },
+    {
+      "id": 101,
+      "scene": "NaturalStockScene",
+      "text": "No matter which trench expeditions explore—the Mariana, Tonga, Kermadec, or Japan Trench—no fish has ever been captured below that invisible line.",
+      "speech_dur": 8.8399,
+      "pause_after": 0.53,
+      "start_sec": 876.7661,
+      "end_sec": 886.136,
+      "duration_sec": 9.3699,
+      "start_frame": 26303,
+      "duration_frames": 281,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_101.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 102,
+      "scene": "NaturalStockScene",
+      "text": "The reason comes down to one tiny molecule inside their cells called TMAO, short for trimethylamine N-oxide.",
+      "speech_dur": 6.4271,
+      "pause_after": 0.95,
+      "start_sec": 886.136,
+      "end_sec": 893.5131,
+      "duration_sec": 7.3771,
+      "start_frame": 26584,
+      "duration_frames": 221,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_102.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 103,
+      "scene": "NaturalStockScene",
+      "text": "Deep-sea fish pack their tissues with TMAO to stabilize proteins against crushing water pressure, which is also why deep-sea fish smell more strongly as they rise.",
+      "speech_dur": 9.7386,
+      "pause_after": 0.63,
+      "start_sec": 893.5131,
+      "end_sec": 903.8817,
+      "duration_sec": 10.3686,
+      "start_frame": 26805,
+      "duration_frames": 311,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_103.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 104,
+      "scene": "NaturalStockScene",
+      "text": "The deeper a fish lives, the more TMAO its cells need—until around eight thousand four hundred meters, where TMAO concentrations become so high that seawater would literally rush into the fish's cells via osmosis and cause them to burst or fail.",
+      "speech_dur": 14.1991,
+      "pause_after": 0.68,
+      "start_sec": 903.8817,
+      "end_sec": 918.7608,
+      "duration_sec": 14.8791,
+      "start_frame": 27116,
+      "duration_frames": 447,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_104.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 105,
+      "scene": "NaturalStockScene",
+      "text": "Just above that absolute biochemical ceiling, around eight thousand one hundred to eight thousand three hundred meters, lives the deepest known vertebrate on Earth: the Mariana snailfish.",
+      "speech_dur": 10.7099,
+      "pause_after": 0.48,
+      "start_sec": 918.7608,
+      "end_sec": 929.9508,
+      "duration_sec": 11.1899,
+      "start_frame": 27563,
+      "duration_frames": 336,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_105.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 106,
+      "scene": "NaturalStockScene",
+      "text": "Unlike the armored, fanged monsters of the Midnight Zone, this tiny pale creature looks almost fragile—translucent gelatinous skin, no scales, and an unclosed skull designed to flex rather than crack under pressure.",
+      "speech_dur": 12.8098,
+      "pause_after": 0.53,
+      "start_sec": 929.9508,
+      "end_sec": 943.2906,
+      "duration_sec": 13.3398,
+      "start_frame": 27899,
+      "duration_frames": 400,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_106.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 107,
+      "scene": "NaturalStockScene",
+      "text": "Below eight thousand four hundred meters, only specialized invertebrates rule: giant pale amphipods, sea cucumbers, and single-celled organisms called xenophyophores thriving at the bottom of the world.",
+      "speech_dur": 12.5318,
+      "pause_after": 0.8,
+      "start_sec": 943.2906,
+      "end_sec": 956.6224,
+      "duration_sec": 13.3318,
+      "start_frame": 28299,
+      "duration_frames": 400,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_107.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 108,
+      "scene": "DocumentaryTimelineScene",
+      "text": "Humans didn't even lay eyes on Challenger Deep until January nineteen sixty, when Jacques Piccard and Don Walsh descended in the bathyscaphe Trieste, followed decades later by James Cameron in twenty-twelve and Victor Vescovo's Five Deeps expeditions in twenty-nineteen.",
+      "speech_dur": 15.7896,
+      "pause_after": 0.95,
+      "start_sec": 956.6224,
+      "end_sec": 973.362,
+      "duration_sec": 16.7396,
+      "start_frame": 28699,
+      "duration_frames": 502,
+      "sfx": "ui_tick",
+      "mediaFile": null,
+      "mediaType": null,
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "title": "Reaching the Bottom of the World",
+        "subtitle": "Historic crewed descents to Challenger Deep (10,935 m)",
+        "milestones": [
+          {
+            "marker": "1960",
+            "value": "Trieste",
+            "note": "Piccard & Walsh · 10,916 m"
+          },
+          {
+            "marker": "2012",
+            "value": "Deepsea Challenger",
+            "note": "James Cameron · Solo Descent"
+          },
+          {
+            "marker": "2019",
+            "value": "Five Deeps",
+            "note": "Victor Vescovo · 10,935 m"
+          }
+        ],
+        "source": "NOAA / Five Deeps Expedition"
+      }
+    },
+    {
+      "id": 109,
+      "scene": "NaturalStockScene",
+      "text": "Look back at that journey from sunlit coral reefs to the crushing silence of Challenger Deep, and one realization stands out.",
+      "speech_dur": 7.2147,
+      "pause_after": 0.68,
+      "start_sec": 973.362,
+      "end_sec": 981.2567,
+      "duration_sec": 7.8947,
+      "start_frame": 29201,
+      "duration_frames": 237,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_109.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 110,
+      "scene": "NaturalStockScene",
+      "text": "The deep ocean doesn't make creatures monstrous out of malice—it sculpts them out of physics.",
+      "speech_dur": 5.1297,
+      "pause_after": 0.48,
+      "start_sec": 981.2567,
+      "end_sec": 986.8664,
+      "duration_sec": 5.6097,
+      "start_frame": 29438,
+      "duration_frames": 168,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_110.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 111,
+      "scene": "NaturalStockScene",
+      "text": "Every oversized eye, translucent body, iron-plated shell, and bioluminescent lure is a biological answer to a world with no light, almost no food, and pressures that would flatten steel.",
+      "speech_dur": 10.7394,
+      "pause_after": 0.53,
+      "start_sec": 986.8664,
+      "end_sec": 998.1358,
+      "duration_sec": 11.2694,
+      "start_frame": 29606,
+      "duration_frames": 338,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_111.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 112,
+      "scene": "NaturalStockScene",
+      "text": "And perhaps the most humbling discovery isn't even on Earth.",
+      "speech_dur": 3.4214,
+      "pause_after": 0.58,
+      "start_sec": 998.1358,
+      "end_sec": 1002.1373,
+      "duration_sec": 4.0014,
+      "start_frame": 29944,
+      "duration_frames": 120,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_112.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 113,
+      "scene": "NaturalStockScene",
+      "text": "Far out in our solar system, beneath miles of solid ice on moons like Jupiter's Europa and Saturn's Enceladus, scientists have found vast dark oceans warmed by tidal energy and likely dotted with underwater hydrothermal vents.",
+      "speech_dur": 13.4825,
+      "pause_after": 0.63,
+      "start_sec": 1002.1373,
+      "end_sec": 1016.2497,
+      "duration_sec": 14.1125,
+      "start_frame": 30064,
+      "duration_frames": 423,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_113.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    },
+    {
+      "id": 114,
+      "scene": "NaturalStockScene",
+      "text": "If life can thrive beside four-hundred-degree toxic chimneys miles beneath our own oceans without a single ray of sunlight, then studying Earth's darkest abyss is no longer just marine biology.",
+      "speech_dur": 11.8597,
+      "pause_after": 0.95,
+      "start_sec": 1016.2497,
+      "end_sec": 1029.0594,
+      "duration_sec": 12.8097,
+      "start_frame": 30487,
+      "duration_frames": 385,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_114.jpg",
+      "mediaType": "image",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "out"
+      }
+    },
+    {
+      "id": 115,
+      "scene": "NaturalStockScene",
+      "text": "It may be our clearest preview of what alien life looks like elsewhere in the universe.",
+      "speech_dur": 4.8191,
+      "pause_after": 1.2,
+      "start_sec": 1029.0594,
+      "end_sec": 1035.0785,
+      "duration_sec": 6.0191,
+      "start_frame": 30872,
+      "duration_frames": 180,
+      "sfx": null,
+      "mediaFile": "media/ep04_deep_ocean_20m_beat_115.mp4",
+      "mediaType": "video",
+      "secondaryMediaFile": null,
+      "secondaryMediaType": null,
+      "props": {
+        "zoomDirection": "in"
+      }
+    }
+  ]
+}

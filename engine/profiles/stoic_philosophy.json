@@ -1,0 +1,82 @@
+{
+  "genre": "stoic_philosophy",
+  "display_name": "Stoic Philosophy & Contemplative Essays",
+  "pacing_mode": "reflective",
+  "max_shot_sec": 12.0,
+  "skip_rapid_hook_qc": true,
+  "min_hard_cut_pct": 40.0,
+  "provider_priority": [
+    "local_custom",
+    "wikimedia_commons",
+    "internet_archive",
+    "pixabay_video",
+    "pexels",
+    "openverse",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "warm_historic",
+  "default_mood": "calm",
+  "default_ambience": "historical_room",
+  "fallback_query": "classical greek roman marble statue architecture",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "stoic", "philosophy", "mind",
+    "soul", "life", "virtue", "truth", "time", "calm"
+  ],
+  "global_forbid_tags": [
+    "smartphone", "selfie", "neon", "cyberpunk", "gaming", "crypto",
+    "motivation quote neon", "luxury car", "lamborghini", "dollar bill",
+    "cartoon", "anime", "party", "christmas", "ai generated", "wallpaper",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "confetti"
+  ],
+  "setting_locks": {
+    "classical_marble": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "marcus aurelius roman marble bust museum",
+      "require_any_tags": [
+        "marble", "statue", "bust", "sculpture", "roman", "greek", "temple",
+        "column", "ruins", "athens", "rome", "classical", "museum"
+      ],
+      "forbid_tags": [
+        "neon", "cyberpunk", "car", "smartphone", "cartoon", "luxury watch"
+      ]
+    },
+    "austere_nature": {
+      "color_grade": "cold_abyss",
+      "ambience": "ocean_surface",
+      "fallback_query": "misty mountain sea cliff dramatic minimalist nature",
+      "require_any_tags": [
+        "mountain", "mist", "fog", "cliff", "sea", "waves", "forest",
+        "stone", "rock", "horizon", "storm", "quiet", "dawn"
+      ],
+      "forbid_tags": [
+        "resort", "bikini", "city", "traffic", "party", "neon"
+      ]
+    },
+    "ancient_study": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "antique scroll leather book candlelight library",
+      "require_any_tags": [
+        "scroll", "book", "manuscript", "library", "parchment", "candle",
+        "ink", "desk", "writing", "journal", "codex"
+      ],
+      "forbid_tags": [
+        "laptop", "tablet", "smartphone", "neon", "office cubicle"
+      ]
+    },
+    "contemplative_light": {
+      "color_grade": "noir_mystery",
+      "ambience": "historical_room",
+      "fallback_query": "shadow light stone archway architecture minimalist",
+      "require_any_tags": [
+        "shadow", "light", "arch", "stone", "courtyard", "cloister",
+        "architecture", "minimal", "monochrome", "sunbeam"
+      ],
+      "forbid_tags": [
+        "neon", "party", "crowd", "traffic", "cartoon"
+      ]
+    }
+  }
+}

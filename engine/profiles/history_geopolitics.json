@@ -1,0 +1,67 @@
+{
+  "genre": "history_geopolitics",
+  "display_name": "History, War & Geopolitics Documentary",
+  "provider_priority": [
+    "local_custom",
+    "wikimedia_commons",
+    "pixabay_video",
+    "pexels",
+    "openverse",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "warm_historic",
+  "default_mood": "mystery",
+  "default_ambience": "historical_room",
+  "fallback_query": "historical archive document map",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "war", "history", "historic",
+    "old", "ancient", "archive", "vintage", "century", "era", "world"
+  ],
+  "global_forbid_tags": [
+    "smartphone", "iphone", "laptop", "tablet", "selfie", "neon", "cyberpunk",
+    "crypto", "bitcoin", "resort", "bikini", "cartoon", "anime", "christmas",
+    "party", "makeup", "confetti", "ai generated", "abstract", "wallpaper",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "fantasy", "fiction",
+    "sci-fi", "scifi", "cgi", "360", "carousel", "fairground", "amusement", "carnival"
+  ],
+  "setting_locks": {
+    "historical_archive": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "historical newspaper manuscript archive",
+      "require_any_tags": [
+        "history", "historic", "archive", "newspaper", "manuscript", "document",
+        "museum", "monument", "library", "letter", "treaty", "war", "castle",
+        "ruins", "ship", "vintage", "antique"
+      ],
+      "forbid_tags": [
+        "smartphone", "laptop", "neon", "cyberpunk", "modern", "influencer", "selfie"
+      ]
+    },
+    "battlefield_map": {
+      "color_grade": "noir_mystery",
+      "ambience": "historical_room",
+      "fallback_query": "vintage military topographic map",
+      "require_any_tags": [
+        "map", "topographic", "territory", "border", "atlas", "europe", "asia",
+        "battle", "military", "compass", "globe", "terrain", "trench"
+      ],
+      "forbid_tags": [
+        "cartoon", "gaming", "neon", "resort", "party"
+      ]
+    },
+    "diplomatic_era": {
+      "color_grade": "warm_historic",
+      "ambience": "historical_room",
+      "fallback_query": "historic parliament architecture building",
+      "require_any_tags": [
+        "parliament", "capitol", "palace", "government", "embassy", "treaty",
+        "flag", "architecture", "hall", "congress", "council", "diplomat"
+      ],
+      "forbid_tags": [
+        "party", "concert", "festival", "selfie", "smartphone"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "project_name": "yt-doc-factory",
+  "style": "dark_investigative_noir",
+  "theme": {
+    "bg": "#0D0F12",
+    "surface": "#14181F",
+    "text": "#F2EFE9",
+    "muted": "#94A0B2",
+    "accent": "#E5A93B",
+    "danger": "#D94A4A"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 18,
+    "codec": "h264"
+  },
+  "pacing": {
+    "hook_shot_range_sec": [3.0, 4.5],
+    "body_shot_range_sec": [4.5, 6.5],
+    "clean_screen": true,
+    "export_srt": true,
+    "transition_frames": 6
+  },
+  "voicestudio": {
+    "url": "http://localhost:3900",
+    "model": "omnivoice",
+    "voice": "39d4e5b6",
+    "language": "en",
+    "seed": 42,
+    "denoise": true,
+    "speed": 1.0,
+    "num_step": 16,
+    "max_chars_per_call": 100,
+    "subchunk_sentence_pause_sec": 0.18,
+    "subchunk_clause_pause_sec": 0.08
+  },
+  "audio": {
+    "sample_rate": 48000,
+    "target_lufs": -14.0,
+    "bgm_base_db": -19.0,
+    "whisper_model": "base"
+  },
+  "capcut": {
+    "draft_root": "AUTO",
+    "tier": "pro",
+    "add_transitions": true,
+    "add_filter": true,
+    "filter_intensity": 28,
+    "add_zoom_keyframes": true,
+    "add_speed_control": true,
+    "add_subtitle_track": false,
+    "split_narration_clips": true
+  }
+}

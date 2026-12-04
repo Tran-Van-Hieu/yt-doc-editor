@@ -1,0 +1,142 @@
+{
+  "genre": "science_nature",
+  "display_name": "Science, Ocean & Earth Documentary",
+  "provider_priority": [
+    "local_custom",
+    "pixabay_video",
+    "pexels",
+    "nasa_media",
+    "wikimedia_commons",
+    "openverse",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "cinematic_neutral",
+  "default_mood": "science",
+  "default_ambience": "deep_underwater",
+  "fallback_query": "deep dark underwater ocean",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "under", "near", "deep", "dark",
+    "ocean", "sea", "water", "underwater", "nature", "science", "view", "aerial", "close"
+  ],
+  "global_forbid_tags": [
+    "christmas", "xmas", "holiday", "holidays", "halloween", "ghost", "ghosts",
+    "firework", "fireworks", "glitter", "award", "awards", "confetti", "wedding",
+    "party", "fashion", "makeup", "cocktail", "cake", "birthday", "valentine",
+    "easter", "santa", "decoration", "trophy", "mermaid", "landrover", "offroad",
+    "safari", "caravan", "lantern", "meditation", "surfer", "surfing", "fisherman",
+    "fishermen", "resort", "pool", "cartoon", "anime", "brick",
+    "fireplace", "campfire", "bonfire", "hearth", "football", "soccer", "robot",
+    "powerplant", "factory", "industrial", "meditate", "calmimg", "calming",
+    "chest", "waratah",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "fantasy", "fiction",
+    "sci-fi", "scifi", "cgi", "360", "carousel", "fairground", "amusement", "carnival"
+  ],
+  "setting_locks": {
+    "deep_ocean": {
+      "color_grade": "cold_abyss",
+      "ambience": "deep_underwater",
+      "fallback_query": "dark deep sea underwater abyss",
+      "require_any_tags": [
+        "underwater", "deep sea", "deep ocean", "marine", "jellyfish", "shark", "whale",
+        "octopus", "squid", "submarine", "abyss", "seabed", "seafloor", "plankton",
+        "hydrothermal", "crustacean", "crab", "shrimp", "eel", "fish", "bathynomus",
+        "snailfish", "anglerfish", "viperfish", "hatchetfish", "malacosteus",
+        "chiasmodon", "riftia", "holothuroidea", "chrysomallon", "macrocheira",
+        "bathymetry", "trench", "ocean", "sea",
+        "krill", "euphausia", "isopod", "vampyroteuthis", "grimpoteuthis",
+        "kiwa", "rimicaris", "chlamydoselachus", "chauliodus", "alepisaurus",
+        "okeanos", "noaa", "ifremer", "liparidae", "pseudoliparis"
+      ],
+      "forbid_tags": [
+        "beach", "summer", "sunshine", "sunlight", "tropical", "coral", "clownfish",
+        "aquarium", "tank", "scuba", "diver", "divers", "peaceful", "relax", "relaxing",
+        "coast", "shore", "island", "islands", "forest", "trees", "autumn", "mountain",
+        "mountains", "desert", "people", "man", "woman", "girl", "boy", "travel",
+        "sunset", "sunrise", "surfing", "surfer",
+        "iceberg", "antarctica", "arctic", "glacier", "snow", "winter", "ice", "frost",
+        "crystal", "freezer", "airplane", "aircraft", "jet", "flight", "plane", "airport",
+        "sky", "clouds", "waves", "surf",
+        "fire", "flame", "flames", "lava", "iceland", "volcano", "ontario", "canada",
+        "bahamas", "shallow", "payaso", "amphiprion", "paracanthurus", "power", "plant",
+        "animation",
+        "ai generated", "artificial intelligence", "3d", "abstract", "wallpaper",
+        "fractal", "wireframe", "fantasy", "tiger", "bear", "salmon", "bird", "duck",
+        "ducks", "swan", "swans", "stilt", "turtle", "tortoise", "seal", "seals",
+        "carp", "pond", "river", "lake", "creek", "stream", "bbq", "food", "seafood",
+        "grill", "grilled", "barbecue", "delicious", "cooking", "electricity", "overhead",
+        "street", "road", "washer", "cleaning", "flower", "flowers", "blossom",
+        "blooming", "nebula", "galaxy", "cosmos", "space", "asteroids", "meteors",
+        "snorkeling", "boat", "fishing", "anemone", "reef", "skunk", "mine", "spain",
+        "drawing", "sketch", "illustration", "crab apple", "black background",
+        "cat", "car", "dog",
+        "goldfish", "carassius", "veiltail", "koi", "betta", "guppy",
+        "colourful fish", "colorful fish", "spider", "crab spider", "insect", "bug",
+        "butterfly", "kingfisher", "sea eagle", "bald eagle", "raptor", "beak",
+        "feather", "plumage", "birdwatching", "perched", "branch", "pencil",
+        "crayon", "art materials", "coloring", "lemon", "lemonade", "citrus",
+        "fruit", "berry", "berries", "raspberry", "strawberry", "toothpick",
+        "glass", "drink", "beverage", "soft drink", "soda", "fair", "festival",
+        "ride", "yellowstone", "geyser", "hot spring", "landmark", "landscape",
+        "ship", "manatee", "dugong", "sea cow", "florida", "algae", "tropical fish",
+        "wave", "foam", "marina", "bridge", "highway", "busan", "city", "buildings",
+        "giant's causeway", "causeway", "northern ireland", "ireland", "cliff",
+        "cliffs", "basalt columns", "navy", "watercraft", "tetra", "freshwater",
+        "marsh", "atlantis", "photomontage", "digital art", "dish", "salad",
+        "plate", "starter", "kitchen", "restaurant", "meal",
+        "squirrel", "rodent", "vacation", "surreal", "manipulation", "be amazed",
+        "diving", "diving suit", "helmet", "red sea", "human", "anatomy",
+        "skeleton", "skull", "hospital", "doctor", "medical", "healthcare",
+        "lungs", "kidney", "liver", "organs", "covid", "covid-19", "corona",
+        "coronavirus", "pandemic", "quarantine", "epidemic", "hmpv"
+      ]
+    },
+    "surface_ocean": {
+      "color_grade": "cinematic_neutral",
+      "ambience": "ocean_surface",
+      "fallback_query": "open blue ocean waves",
+      "require_any_tags": [
+        "ocean", "sea", "water", "underwater", "reef", "coral", "fish", "turtle",
+        "dolphin", "whale", "kelp", "wave", "waves", "ship", "vessel", "alvin",
+        "submersible", "earth", "forest", "sunlight", "liberty"
+      ],
+      "forbid_tags": [
+        "resort", "bikini", "pool", "cartoon", "anime", "wedding", "party",
+        "ai generated", "3d", "abstract", "wallpaper", "bbq", "food", "grill",
+        "aquarium", "fish tank", "goldfish", "carassius", "fantasy", "fiction",
+        "sci-fi", "green screen", "chroma key", "isolated", "pencil", "lemon",
+        "raspberry", "spider", "insect", "carousel", "fairground",
+        "intro", "stars"
+      ]
+    },
+    "laboratory_science": {
+      "color_grade": "clean_finance",
+      "ambience": "lab_hum",
+      "fallback_query": "microscopic biology research laboratory",
+      "require_any_tags": [
+        "microscope", "microscopic", "bacteria", "cell", "cells", "biology",
+        "molecule", "molecular", "chemistry", "dna", "science", "lab", "laboratory",
+        "research", "neuron", "organism", "membrane", "medical", "virus"
+      ],
+      "forbid_tags": [
+        "cartoon", "anime", "party", "beach", "resort", "ai generated", "wallpaper",
+        "bbq", "food", "football", "soccer", "robot", "human body",
+        "covid", "covid-19", "corona", "coronavirus", "pandemic", "quarantine",
+        "epidemic", "hmpv", "anatomy", "skeleton", "skull", "hospital", "organs"
+      ]
+    },
+    "outer_space": {
+      "color_grade": "noir_mystery",
+      "ambience": "space_drone",
+      "fallback_query": "deep space stars nebula",
+      "require_any_tags": [
+        "space", "planet", "moon", "mars", "europa", "enceladus", "earth", "orbit",
+        "stars", "galaxy", "nebula", "cosmos", "milky", "universe", "nasa", "cassini",
+        "galileo", "lunar", "craters"
+      ],
+      "forbid_tags": [
+        "beach", "trees", "forest", "city", "party", "cartoon", "anime"
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "genre": "psychology_behavior",
+  "display_name": "Psychology, Mind & Human Behavior",
+  "provider_priority": [
+    "local_custom",
+    "pixabay_video",
+    "pexels",
+    "wikimedia_commons",
+    "pixabay_photo"
+  ],
+  "default_color_grade": "noir_mystery",
+  "default_mood": "mystery",
+  "default_ambience": "historical_room",
+  "fallback_query": "silhouette person thinking dark room",
+  "stop_words": [
+    "the", "and", "for", "with", "from", "into", "mind", "brain", "human",
+    "person", "people", "psychology", "mental", "dark", "mood"
+  ],
+  "global_forbid_tags": [
+    "cartoon", "anime", "clown", "slapstick", "confetti", "party", "bikini",
+    "resort", "christmas", "fireworks", "ai generated", "wallpaper",
+    "green screen", "chroma key", "chroma", "greenscreen", "isolated",
+    "white background", "transparent background", "fantasy", "fiction",
+    "sci-fi", "scifi", "cgi", "360", "carousel", "fairground", "amusement", "carnival"
+  ],
+  "setting_locks": {
+    "clinical_study": {
+      "color_grade": "clean_finance",
+      "ambience": "lab_hum",
+      "fallback_query": "psychology notes quiet library desk",
+      "require_any_tags": [
+        "library", "desk", "notes", "book", "notebook", "study", "office",
+        "clinical", "research", "writing", "pen", "archive"
+      ],
+      "forbid_tags": [
+        "party", "concert", "beach", "cartoon", "emoji"
+      ]
+    },
+    "urban_isolation": {
+      "color_grade": "noir_mystery",
+      "ambience": "urban_finance",
+      "fallback_query": "lone figure walking rainy night street",
+      "require_any_tags": [
+        "silhouette", "alone", "lonely", "street", "night", "rain", "walking",
+        "subway", "window", "shadow", "dark", "person"
+      ],
+      "forbid_tags": [
+        "crowd", "festival", "party", "smiling", "beach", "resort"
+      ]
+    },
+    "human_emotion": {
+      "color_grade": "cinematic_neutral",
+      "ambience": "historical_room",
+      "fallback_query": "close up eye shadow portrait moody",
+      "require_any_tags": [
+        "eye", "face", "portrait", "silhouette", "shadow", "human", "hand",
+        "hands", "mirror", "person", "thinking"
+      ],
+      "forbid_tags": [
+        "cartoon", "emoji", "meme", "slapstick", "confetti"
+      ]
+    },
+    "neuroscience_lab": {
+      "color_grade": "cold_abyss",
+      "ambience": "lab_hum",
+      "fallback_query": "brain neuron mri scan science",
+      "require_any_tags": [
+        "brain", "neuron", "synapse", "mri", "scan", "neuroscience", "cell",
+        "microscope", "medical", "science"
+      ],
+      "forbid_tags": [
+        "cartoon", "anime", "beach", "nature", "trees"
+      ]
+    }
+  }
+}
