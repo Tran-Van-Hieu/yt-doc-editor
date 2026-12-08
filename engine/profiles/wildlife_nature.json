@@ -1,6 +1,8 @@
 {
   "genre": "wildlife_nature",
   "display_name": "Wildlife & Animal Kingdom Science",
+  "default_intro_style": "cinematic_breath",
+  "recommended_intro_styles": ["cinematic_breath", "in_medias_res", "cold_open_montage"],
   "provider_priority": [
     "local_custom",
     "pixabay_video",

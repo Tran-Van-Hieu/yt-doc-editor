@@ -16,6 +16,10 @@
     "crf": 18,
     "codec": "h264"
   },
+  "graphics": {
+    "default_engine": "hyperframes",
+    "fallback_engine": "remotion"
+  },
   "pacing": {
     "hook_shot_range_sec": [3.0, 4.5],
     "body_shot_range_sec": [4.5, 6.5],

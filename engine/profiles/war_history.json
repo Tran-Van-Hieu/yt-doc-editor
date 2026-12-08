@@ -1,6 +1,8 @@
 {
   "genre": "war_history",
   "display_name": "War & Military History Documentary",
+  "default_intro_style": "in_medias_res",
+  "recommended_intro_styles": ["in_medias_res", "archival_dossier", "cold_open_montage"],
   "provider_priority": [
     "local_custom",
     "wikimedia_commons",

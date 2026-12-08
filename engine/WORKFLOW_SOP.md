@@ -1,6 +1,6 @@
-# Quy trình Chuẩn v3.0.0 — YouTube Documentary Pure Post-Production Studio (Portable CapCut PC Edition)
+# Quy trình Chuẩn v4.0.0 — YouTube Documentary Pure Post-Production Studio (Portable CapCut PC + Minimalist HyperFrames Edition)
 
-Hệ thống hậu kỳ thuần túy chạy đa máy (Windows / macOS): tự động dò thư mục CapCut PC, tự chuẩn hóa & cắt voice bằng `faster-whisper` offline + `silencedetect`, tự quyết định đồ họa Broadcast Remotion, stock miễn phí, Hero ảnh/video Gemini, SFX từ Epidemic Sound MCP và xuất thẳng **Project CapCut PC + file `.srt` sạch** sau 6-Gate QC + soi 100% khung hình.
+Hệ thống hậu kỳ thuần túy chạy đa máy (Windows / macOS): tự động dò thư mục CapCut PC, tự chuẩn hóa & cắt voice bằng `faster-whisper` offline + `silencedetect`, tự động chọn **1 trong 7 kiểu mở đầu (`intro_style`)**, bắt buộc **3 stock đầu tiên trong Intro đạt chuẩn 4K ưu tiên / tối thiểu Full HD 1080p**, kết hợp đồ họa **Minimalist HyperFrames (`hyperframes@0.10.25`) + Broadcast Remotion**, stock miễn phí, Hero ảnh/video Gemini, SFX từ Epidemic Sound MCP và xuất thẳng **Project CapCut PC + file `.srt` sạch** sau 6-Gate QC + soi 100% khung hình.
 
 ---
 
@@ -11,30 +11,42 @@ Hệ thống hậu kỳ thuần túy chạy đa máy (Windows / macOS): tự đ�
   python scripts/0_preflight_setup.py --json
   ```
 - Tự động quét thư mục dự án **CapCut PC** (`CAPCUT_DRAFT_ROOT`, AppData/LocalAppData, JianyingPro, macOS Movies, các ổ D:/E:/F:/CapCut Drafts) và lưu cấu hình máy cục bộ vào `config.local.json`. Nếu cài CapCut ở đường dẫn lạ không quét thấy, hỏi người dùng mở **CapCut → Settings → Save to** rồi lưu bằng `--set-capcut-dir "<path>"`.
-- Tự kiểm tra Python (`pycapcut`, `Pillow`, `numpy`, `requests`, `faster_whisper`), `ffmpeg`/`ffprobe`, `Node.js`/`remotion-studio/node_modules`, API key stock (`.env`) và kết nối Epidemic Sound MCP. Nếu thiếu thành phần nào sẽ **hỏi người dùng ngay từ đầu** hoặc tự cài qua `--auto-install`.
+- Tự kiểm tra Python (`pycapcut`, `Pillow`, `numpy`, `requests`, `faster_whisper`), `ffmpeg`/`ffprobe`, `Node.js >= 22.19` + `hyperframes-studio/node_modules` + `remotion-studio/node_modules`, API key stock (`.env`) và kết nối Epidemic Sound MCP. Nếu máy dùng Node cũ `< 22.19`, hệ thống tự fallback mượt sang Remotion.
+
+---
+
+## Bước 1 — 7 Kiểu Mở Đầu (`intro_style`) & Chuẩn 3 Stock Đầu Tiên (4K / min 1080p)
+
+- **7 Intro Styles (`storyboard.json["intro_style"]` hoặc mặc định theo profile):**
+  1. `cold_open_montage` — 0–5s shock + 5–22s cắt nhanh (`<4.6s/shot`) + silence drop `sub_boom`.
+  2. `in_medias_res` — Vào thẳng cao trào giữa sự kiện, giữ nhịp chắc (`<= 9.0s/shot`).
+  3. `mystery_question` — Mở khí quyển + câu hỏi trung tâm tối giản (`HyperQuoteScene`).
+  4. `archival_dossier` — Tư liệu lịch sử / hồ sơ nhân vật + callout (`<= 8.5s/shot`).
+  5. `cinematic_breath` — Thước phim đại cảnh 4K/1080p chậm rãi để giọng đọc & nhạc thở (`<= 10.0s/shot`).
+  6. `philosophical_quote` — Trích dẫn triết học tinh gọn & cảnh tĩnh mặc tưởng (`<= 12.0s`).
+  7. `sleep_drift` — Nhịp ngủ êm dịu (`8–18s/shot`, dissolve `0.7s`, không SFX giật mình).
+- **Cổng Chất Lượng 3 Stock Đầu Tiên (Intro Top-3 Wow Gate):**
+  - 3 stock shot đầu tiên trong phần Intro bắt buộc đạt độ phân giải gốc **`>= 1920x1080`** (ưu tiên chọn stream **4K `3840x2160`** từ Pixabay/Pexels/NASA/Local). Mọi clip 720p/SD đều bị `2_fetch_stock.py` từ chối tự động và bị `5b_editor_qc.py` (Gate 6) bắt lỗi nếu vi phạm.
+
+---
+
+## Bước 2 — Minimalist HyperFrames Engine (`hyperframes-studio/`) + Remotion Fallback
+
+- 6 template dữ liệu/chuyển động GSAP + Canvas tối giản (`zero clutter`, tối đa 1 tiêu đề + 1 con số/đồ thị trọng tâm, chữ đọc `>= 28px`, tuyệt đối không chèn nhiều chữ thừa hay footer rườm rà):
+  - `HyperOrbitalScene` (`orbital_trajectory`) — Quỹ đạo 3D nghiêng + điểm mốc + 1 chỉ số live.
+  - `HyperMetricScene` (`hero_metric`) — 1 con số khổng lồ giữa khung hình + nền sóng/plasma.
+  - `HyperComparisonScene` (`clean_comparison`) — 2–4 thanh so sánh rộng thoáng, không giải thích dài.
+  - `HyperCurveScene` (`signal_curve`) — Đường cong telemetry mượt + 1 readout tách biệt trục Y.
+  - `HyperArchivalScene` (`archival_callout`) — Trích đoạn tư liệu ngắn với vệt highlight vàng ấm.
+  - `HyperQuoteScene` (`minimal_thesis_quote`) — Thẻ chương / câu hỏi / trích dẫn tối giản.
+- Có thể dùng trực tiếp `scene: "HyperOrbitalScene"` (hoặc giữ scene cũ và thêm `"render_engine": "hyperframes"`). Mọi scene đều qua `npx hyperframes check` (0 lỗi layout, 0 lỗi contrast) trước khi render.
 
 ---
 
 ## Nguyên liệu Đầu vào & Quy tắc Âm thanh Tuyệt đối
 
 1. **Kịch bản gốc (`.txt`):** Giữ nguyên **100%** văn bản của bạn.
-2. **Giọng đọc (Voiceover theo kịch bản — không dùng VoiceStudio local):**
-   * Nhận 1 file liên mạch hoặc thư mục chia sẵn (`--external-voice <file_or_dir>` / `--external-voice-dir <dir>`).
-   * Chuẩn hóa `-15 LUFS / -3.0 dBTP`, dùng **`faster-whisper` offline + FFmpeg `silencedetect`** cắt chính xác giữa các câu (`build/voice_beats/beat_XXX.wav`) và chèn khoảng thở tự nhiên (`>= 6%`).
-3. **Nhạc nền (BGM — không gọi Gemini API & không lấy Epidemic Sound):**
-   * Chỉ nhận nhạc nền từ bạn (`--bgm <file_or_dir>`) hoặc nhạc tạo thủ công trên web Gemini lưu vào thư mục nhạc.
-4. **SFX (Dùng Epidemic Sound MCP làm SFX cho toàn bộ video):**
-   * Tải SFX phù hợp từng cảnh vào `episodes/<ep>/sfx/`, truyền `--sfx-dir` để chuẩn hóa toàn bộ hiệu ứng. Tuyệt đối không đặt track Epidemic Sound vào track BGM.
-5. **Hình ảnh & Video:**
-   * 8 provider miễn phí tích hợp (`LocalCustomProvider` quét cả `episodes/<ep>/assets/` lẫn `assets/stock_custom/`, `Pixabay`, `Pexels`, `NASA`, `Internet Archive`, `Openverse`, `Wikimedia Commons`) + các nguồn stock miễn phí tải được video HD sạch.
-   * Tùy chọn **Gemini Ultra/Pro** tạo ảnh Hero (`.png`/`.jpg`) hoặc **video Hero (`.mp4`/`.mov`)** đặt trong `episodes/<ep>/assets/` và khai báo `hero_image` / `hero_video`.
-6. **Đầu ra Thuần Edit Video:**
-   * Chỉ xuất **Project CapCut PC 8 track** + **1 file `.srt` sạch** rời bật/tắt tùy ý (`add_subtitle_track: false` trong `config.json`). Không render `.mp4` Remotion, không tạo SEO/Thumbnail.
-
----
-
-## 10 Hồ sơ Chủ đề & Pacing Đồng Bộ (`profiles/*.json`)
-
-- `space_sleep.json`: `pacing_mode: "sleep"`, giữ nguyên cảnh dài tối đa `<= 18s` xuyên suốt từ `2_fetch_stock.py` → `5_export_capcut.py` → `5b_editor_qc.py`, crossfade dịu `0.7s`, khoảng thở `0.85s–1.80s`.
-- `stoic_philosophy.json`: `pacing_mode: "reflective"`, `<= 12s`, `0.72s–1.50s` khoảng thở.
-- `wildlife_nature.json`, `war_history.json`, `biography_history.json`, `science_nature.json`, `space_cosmos.json`, `history_geopolitics.json`, `finance_economy.json`, `psychology_behavior.json`: 30s Cold-Open Hook chuẩn Broadcast + Sequence-First + Setting-Lock.
+2. **Giọng đọc (Voiceover — không dùng VoiceStudio local):** `--external-voice` / `--external-voice-dir`, chuẩn hóa `-15 LUFS`, cắt bằng `faster-whisper` + `silencedetect` (`>= 6%` breathing).
+3. **Nhạc nền (BGM — không Gemini API & không Epidemic Sound):** Chỉ dùng nhạc của bạn hoặc nhạc tạo trên Gemini Web.
+4. **SFX (Epidemic Sound MCP độc quyền cho SFX):** Tải SFX vào `episodes/<ep>/sfx/`, truyền `--sfx-dir`.
+5. **Đầu ra Thuần Edit Video:** Project CapCut PC 8 track + 1 file `.srt` sạch + 6-Gate QC + soi 100% contact sheet & Graphics showcase.

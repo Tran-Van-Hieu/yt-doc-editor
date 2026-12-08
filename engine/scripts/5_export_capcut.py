@@ -35,6 +35,7 @@ from common import (
     load_config,
     load_genre_profile,
     resolve_capcut_draft_root,
+    resolve_intro_style,
     resolve_setting_lock,
     run_cmd,
 )
@@ -240,6 +241,8 @@ def export_capcut_project(
     clips_manifest = json.loads(clips_manifest_path.read_text(encoding="utf-8"))
     ep_id = timeline["episode_id"]
     profile = load_genre_profile(timeline.get("genre"))
+    intro_style_name, intro_cfg = resolve_intro_style(timeline, profile)
+    print(f"[capcut] Genre={profile.get('genre', 'default')} | Intro style={intro_style_name}")
 
     width = int(cfg["video"]["width"])
     height = int(cfg["video"]["height"])
@@ -322,15 +325,20 @@ def export_capcut_project(
             sub_paths = [Path(cinfo["clip_path"])]
 
         n_sub = len(sub_paths)
-        is_rapid = bool(cinfo.get("hook_montage") or beat.get("hook_montage"))
+        is_rapid = bool(cinfo.get("hook_montage") or beat.get("hook_montage")) and bool(intro_cfg.get("enforce_rapid_hook", True))
         allow_long = bool(cinfo.get("allow_long_shot") or beat.get("allow_long_shot"))
+        beat_start_sec = beat_start_us / SEC
+        eff_max_shot = max(
+            float(profile.get("max_shot_sec", 7.4)),
+            float(intro_cfg["hook_max_shot_sec"]) if beat_start_sec < 30.0 else 0.0,
+        )
         sub_durations = compute_shot_durations(
             beat_dur_us,
             n_sub,
             cinfo.get("shot_weights") or beat.get("shot_weights"),
             allow_rapid=is_rapid,
-            allow_long=allow_long,
-            max_shot_sec=float(profile.get("max_shot_sec", 7.4)),
+            allow_long=allow_long or (beat_start_sec < 30.0 and not intro_cfg.get("enforce_rapid_hook", True)),
+            max_shot_sec=eff_max_shot,
         )
         next_scene = beats[idx + 1]["scene"] if idx + 1 < len(beats) else beat["scene"]
         cur_end_cursor = beat_start_us
@@ -392,16 +400,22 @@ def export_capcut_project(
             # Selective Transitions: Dissolve at Chapter/Remotion boundaries, or soft dissolve throughout calm/sleep mode
             is_last_sub = s_idx == n_sub - 1
             pacing_mode = str(profile.get("pacing_mode", "standard"))
+            in_calm_intro = (beat_start_us / SEC) < 30.0 and bool(intro_cfg.get("intro_dissolve", False))
             at_editorial_boundary = (
                 is_last_sub
                 and idx < len(beats) - 1
                 and (
                     pacing_mode in ("sleep", "reflective")
+                    or in_calm_intro
                     or beat["scene"] not in PURE_STOCK_SCENES
                     or next_scene not in PURE_STOCK_SCENES
                 )
             )
-            trans_dur = "0.7s" if pacing_mode == "sleep" else "0.4s"
+            trans_dur = (
+                "0.7s"
+                if (pacing_mode == "sleep" or intro_style_name == "sleep_drift")
+                else ("0.5s" if in_calm_intro else "0.4s")
+            )
             if add_transitions and at_editorial_boundary and (actual_dur_us / SEC) >= 1.5:
                 seg.add_transition(sel_trans, duration=trans_dur)
                 trans_count += 1

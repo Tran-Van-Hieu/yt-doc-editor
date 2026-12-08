@@ -1,6 +1,8 @@
 {
   "genre": "finance_economy",
   "display_name": "Finance, Markets & Macro Economy",
+  "default_intro_style": "cold_open_montage",
+  "recommended_intro_styles": ["cold_open_montage", "mystery_question", "archival_dossier"],
   "provider_priority": [
     "local_custom",
     "pixabay_video",

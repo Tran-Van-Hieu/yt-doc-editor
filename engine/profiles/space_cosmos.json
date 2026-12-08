@@ -1,6 +1,8 @@
 {
   "genre": "space_cosmos",
   "display_name": "Space, Astronomy & Planetary Frontiers",
+  "default_intro_style": "cinematic_breath",
+  "recommended_intro_styles": ["cinematic_breath", "cold_open_montage", "mystery_question"],
   "provider_priority": [
     "local_custom",
     "nasa_media",

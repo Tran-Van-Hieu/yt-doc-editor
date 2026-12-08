@@ -1,11 +1,23 @@
 import argparse
 import hashlib
+from importlib import import_module
 import json
 import shutil
+import sys
 from pathlib import Path
 from typing import Any, Dict
 
 from common import ROOT_DIR, ensure_dirs, load_config, run_cmd
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+_hf_mod = import_module("4c_render_hyperframes_clips")
+HYPERFRAMES_SCENES = set(_hf_mod.HYPERFRAMES_SCENE_MAP.keys())
+hyperframes_available = _hf_mod.hyperframes_available
+render_hyperframes_beat = _hf_mod.render_hyperframes_beat
+resolve_hf_template = _hf_mod.resolve_hf_template
 
 PURE_STOCK_SCENES = {"NaturalStockScene", "MoodyStockScene"}
 
@@ -75,9 +87,13 @@ def render_selective_clips(timeline_path: Path, manifest_path: Path) -> Dict[str
     ep_id = timeline["episode_id"]
 
     capcut_clips: Dict[str, Any] = {}
-    rendered_count = 0
+    rendered_remotion = 0
+    rendered_hf = 0
     direct_count = 0
     tl_by_id = {int(b["id"]): b for b in timeline.get("beats", [])}
+    hf_ok, hf_msg = hyperframes_available()
+    default_gfx_engine = str(cfg.get("graphics", {}).get("default_engine", "hyperframes")).lower()
+    print(f"[clips] Graphics engine status: {hf_msg} (default={default_gfx_engine})")
 
     for beat in props["beats"]:
         bid = int(beat["id"])
@@ -99,6 +115,8 @@ def render_selective_clips(timeline_path: Path, manifest_path: Path) -> Dict[str
                 "silence_drop",
                 "hook_montage",
                 "sfx_cues",
+                "render_engine",
+                "hf_template",
             )
             if k in tl_b
         }
@@ -122,6 +140,40 @@ def render_selective_clips(timeline_path: Path, manifest_path: Path) -> Dict[str
             direct_count += 1
             print(f"[clips] beat {bid:02d} ({beat['scene']:24}) -> DIRECT STOCK ({src_clip.name})")
             continue
+
+        req_engine = str(tl_b.get("render_engine") or "").lower()
+        hf_tpl = resolve_hf_template(
+            beat["scene"],
+            hf_template=tl_b.get("hf_template"),
+            render_engine=(req_engine or (default_gfx_engine if beat["scene"] in HYPERFRAMES_SCENES else None)),
+        )
+        if hf_tpl and (req_engine == "hyperframes" or beat["scene"] in HYPERFRAMES_SCENES):
+            if hf_ok:
+                bg_img = (remotion_dir / "public" / beat["mediaFile"]) if beat.get("mediaFile") else None
+                out_hf = render_hyperframes_beat(
+                    {**beat, "id": bid, "duration_sec": beat["duration_sec"]},
+                    episode_id=ep_id,
+                    genre=str(timeline.get("genre", "science_nature")),
+                    fps=int(cfg["video"]["fps"]),
+                    template_override=hf_tpl,
+                    bg_image_path=bg_img,
+                )
+                rendered_hf += 1
+                capcut_clips[bid_str] = {
+                    "beat_id": bid,
+                    "scene": beat["scene"],
+                    "source_kind": "hyperframes_graphic",
+                    "hf_template": hf_tpl,
+                    "clip_path": str(out_hf.resolve()),
+                    "start_sec": beat["start_sec"],
+                    "duration_sec": beat["duration_sec"],
+                    "apply_zoom": False,
+                    **seq_meta,
+                }
+                print(f"[clips] beat {bid:02d} ({beat['scene']:24}) -> HYPERFRAMES [{hf_tpl}] ({out_hf.name})")
+                continue
+            else:
+                print(f"[clips] WARN beat {bid:02d}: {hf_msg}; falling back to Remotion")
 
         # Hash beat definition + background media identity so replacing bg stock forces a fresh render
         cache_payload: Dict[str, Any] = {
@@ -164,7 +216,7 @@ def render_selective_clips(timeline_path: Path, manifest_path: Path) -> Dict[str
         else:
             print(f"[clips] beat {bid:02d} ({beat['scene']:24}) -> CACHED REMOTION ({out_clip.name})")
 
-        rendered_count += 1
+        rendered_remotion += 1
         capcut_clips[bid_str] = {
             "beat_id": bid,
             "scene": beat["scene"],
@@ -178,7 +230,7 @@ def render_selective_clips(timeline_path: Path, manifest_path: Path) -> Dict[str
 
     out_manifest = ROOT_DIR / "build" / "capcut_clips_manifest.json"
     out_manifest.write_text(json.dumps(capcut_clips, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[clips] Summary: {direct_count} direct stock clips + {rendered_count} Remotion graphic clips")
+    print(f"[clips] Summary: {direct_count} direct stock + {rendered_hf} HyperFrames + {rendered_remotion} Remotion graphic clips")
     return capcut_clips
 
 

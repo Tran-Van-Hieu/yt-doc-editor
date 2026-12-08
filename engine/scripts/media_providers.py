@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set
 import requests
 
-from common import ROOT_DIR, USER_AGENT, load_env
+from common import ROOT_DIR, USER_AGENT, ffprobe_dimensions, load_env
 
 
 DEFAULT_STOP_WORDS = {
@@ -115,12 +115,19 @@ def _select_available(
     limit: int,
     stop_words: Optional[Set[str]] = None,
     require_any_tags: Optional[Set[str]] = None,
+    min_width: int = 0,
+    min_height: int = 0,
+    prefer_4k: bool = False,
 ) -> List[MediaCandidate]:
     ex = exclude_tags or set()
     sw = DEFAULT_STOP_WORDS if stop_words is None else stop_words
     avail = []
     for c in cached:
         if c.asset_id in used_ids:
+            continue
+        if min_width and c.width and c.width < min_width:
+            continue
+        if min_height and c.height and c.height < min_height:
             continue
         t_low = c.title.lower()
         if "black background" in t_low and "black" not in query.lower():
@@ -130,6 +137,19 @@ def _select_available(
         if not matches_whitelist(t_low, require_any_tags):
             continue
         avail.append(c)
+    if prefer_4k and avail:
+        avail.sort(
+            key=lambda c: (
+                1 if _relevance_score(query, c.title, stop_words=sw)[0] > 0 else 0,
+                1 if (c.width >= 3840 and c.height >= 2160) else 0,
+                1 if (c.width >= 2560 and c.height >= 1440) else 0,
+                1 if (c.width >= 1920 and c.height >= 1080) else 0,
+                _relevance_score(query, c.title, stop_words=sw)[0],
+                _relevance_score(query, c.title, stop_words=sw)[1],
+                c.width * c.height,
+            ),
+            reverse=True,
+        )
     q_spec = [w.lower() for w in re.findall(r"[a-zA-Z0-9]+", query) if len(w) >= 3 and w.lower() not in sw]
     if q_spec and avail:
         matched = [c for c in avail if _relevance_score(query, c.title, stop_words=sw)[0] > 0]
@@ -152,6 +172,9 @@ class BaseProvider:
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         raise NotImplementedError
 
@@ -173,12 +196,15 @@ class LocalCustomProvider(BaseProvider):
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         keywords = [w.lower() for w in re.findall(r"[a-zA-Z0-9]+", query) if len(w) >= 3]
         if not keywords:
             return []
         ex = exclude_tags or set()
-        hits: List[tuple[int, MediaCandidate]] = []
+        hits: List[tuple[tuple, MediaCandidate]] = []
         seen_names: Set[str] = set()
         for cdir in self.custom_dirs:
             if not cdir.exists():
@@ -197,10 +223,21 @@ class LocalCustomProvider(BaseProvider):
                     continue
                 score = sum(1 for kw in keywords if kw in stem)
                 if score > 0:
+                    w, h = ffprobe_dimensions(p)
+                    if min_width and w and w < min_width:
+                        continue
+                    if min_height and h and h < min_height:
+                        continue
                     seen_names.add(p.name)
                     mtype = "video" if ext in {".mp4", ".mov", ".webm", ".mkv"} else "image"
-                    hits.append((
+                    rank_key = (
+                        1 if (prefer_4k and w >= 3840 and h >= 2160) else 0,
+                        1 if (w >= 1920 and h >= 1080) else 0,
                         score,
+                        w * h,
+                    )
+                    hits.append((
+                        rank_key,
                         MediaCandidate(
                             provider=self.name,
                             asset_id=uid,
@@ -208,6 +245,8 @@ class LocalCustomProvider(BaseProvider):
                             url=str(p),
                             title=p.name,
                             license_name="User Custom Local Asset",
+                            width=w,
+                            height=h,
                             local_path=p,
                         ),
                     ))
@@ -230,6 +269,9 @@ class PixabayVideoProvider(BaseProvider):
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         if not self.api_key:
             return []
@@ -253,7 +295,7 @@ class PixabayVideoProvider(BaseProvider):
                     uid = f"{self.name}:{hit.get('id')}"
                     videos = hit.get("videos", {})
                     chosen = None
-                    # Highest quality first: Full HD (1920+) / 4K under 200MB, then 720p+
+                    # Highest quality first: 4K / Full HD (1920+) under 280MB, then 720p+
                     for size_key in ("large", "medium"):
                         cand = videos.get(size_key)
                         fsize = int(cand.get("size", 0) or 0) if cand else 0
@@ -263,7 +305,7 @@ class PixabayVideoProvider(BaseProvider):
                             and cand.get("width", 0) >= cand.get("height", 0)
                             and cand.get("width", 0) >= 1280
                             and cand.get("height", 0) >= 720
-                            and (fsize == 0 or fsize <= 200_000_000)
+                            and (fsize == 0 or fsize <= 280_000_000)
                         ):
                             chosen = cand
                             break
@@ -276,7 +318,7 @@ class PixabayVideoProvider(BaseProvider):
                                 and cand.get("url")
                                 and cand.get("width", 0) >= cand.get("height", 0)
                                 and cand.get("width", 0) >= 960
-                                and (fsize == 0 or fsize <= 210_000_000)
+                                and (fsize == 0 or fsize <= 280_000_000)
                             ):
                                 chosen = cand
                                 break
@@ -296,6 +338,7 @@ class PixabayVideoProvider(BaseProvider):
                 parsed.sort(
                     key=lambda c: (
                         _relevance_score(query, c.title)[0],
+                        1 if c.width >= 3840 else 0,
                         1 if c.width >= 1920 else 0,
                         _relevance_score(query, c.title)[1],
                         c.width * c.height,
@@ -308,6 +351,7 @@ class PixabayVideoProvider(BaseProvider):
         return _select_available(
             self._cache.get(qkey, []), query, used_ids, exclude_tags, limit,
             stop_words=stop_words, require_any_tags=require_any_tags,
+            min_width=min_width, min_height=min_height, prefer_4k=prefer_4k,
         )
 
 
@@ -326,6 +370,9 @@ class PixabayPhotoProvider(BaseProvider):
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         if not self.api_key:
             return []
@@ -373,6 +420,7 @@ class PixabayPhotoProvider(BaseProvider):
                 parsed.sort(
                     key=lambda c: (
                         _relevance_score(query, c.title)[0],
+                        1 if c.width >= 3840 else 0,
                         1 if c.width >= 1920 else 0,
                         _relevance_score(query, c.title)[1],
                         c.width * c.height,
@@ -385,6 +433,7 @@ class PixabayPhotoProvider(BaseProvider):
         return _select_available(
             self._cache.get(qkey, []), query, used_ids, exclude_tags, limit,
             stop_words=stop_words, require_any_tags=require_any_tags,
+            min_width=min_width, min_height=min_height, prefer_4k=prefer_4k,
         )
 
 
@@ -402,15 +451,20 @@ class PexelsProvider(BaseProvider):
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         if not self.api_key:
             return []
         headers = {"Authorization": self.api_key, "User-Agent": USER_AGENT}
         results: List[MediaCandidate] = []
+        eff_min_w = max(1280, min_width)
+        eff_min_h = max(720, min_height)
         try:
             rv = requests.get(
                 "https://api.pexels.com/videos/search",
-                params={"query": query, "orientation": "landscape", "per_page": limit},
+                params={"query": query, "orientation": "landscape", "per_page": max(limit, 12)},
                 headers=headers,
                 timeout=12,
             )
@@ -419,8 +473,30 @@ class PexelsProvider(BaseProvider):
                     uid = f"pexels_video:{vid.get('id')}"
                     if uid in used_ids:
                         continue
-                    files = [f for f in vid.get("video_files", []) if f.get("width", 0) >= 1280 and f.get("width", 0) >= f.get("height", 0)]
-                    files.sort(key=lambda x: abs(x.get("width", 0) - 1920))
+                    files = [
+                        f for f in vid.get("video_files", [])
+                        if int(f.get("width") or 0) >= eff_min_w
+                        and int(f.get("height") or 0) >= eff_min_h
+                        and int(f.get("width") or 0) >= int(f.get("height") or 0)
+                    ]
+                    if prefer_4k:
+                        files.sort(
+                            key=lambda x: (
+                                1 if 3840 <= int(x.get("width") or 0) <= 4096 else 0,
+                                1 if int(x.get("width") or 0) >= 2560 else 0,
+                                1 if int(x.get("width") or 0) >= 1920 else 0,
+                                -abs(int(x.get("width") or 0) - 3840),
+                            ),
+                            reverse=True,
+                        )
+                    else:
+                        files.sort(
+                            key=lambda x: (
+                                1 if int(x.get("width") or 0) >= 1920 else 0,
+                                -abs(int(x.get("width") or 0) - 1920),
+                            ),
+                            reverse=True,
+                        )
                     if files:
                         f = files[0]
                         results.append(MediaCandidate(
@@ -439,6 +515,7 @@ class PexelsProvider(BaseProvider):
         return _select_available(
             results, query, used_ids, exclude_tags, limit,
             stop_words=stop_words, require_any_tags=require_any_tags,
+            min_width=min_width, min_height=min_height, prefer_4k=prefer_4k,
         )
 
 
@@ -453,11 +530,14 @@ class NasaMediaProvider(BaseProvider):
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         try:
             r = requests.get(
                 "https://images-api.nasa.gov/search",
-                params={"q": query, "media_type": "video,image", "page_size": 10},
+                params={"q": query, "media_type": "video,image", "page_size": 12},
                 headers={"User-Agent": USER_AGENT},
                 timeout=12,
             )
@@ -489,32 +569,59 @@ class NasaMediaProvider(BaseProvider):
                     if ar.status_code != 200:
                         continue
                     mp4s = [u for u in ar.json() if isinstance(u, str) and u.lower().endswith(".mp4")]
-                    preferred = (
-                        [u for u in mp4s if "~1080.mp4" in u.lower()]
-                        or [u for u in mp4s if "~medium.mp4" in u.lower() or "medium" in u.lower()]
-                        or [u for u in mp4s if "~small.mp4" in u.lower() or "~mobile.mp4" in u.lower()]
-                        or [u for u in mp4s if "orig" not in u.lower()]
-                        or mp4s
-                    )
+                    uhd_urls = [u for u in mp4s if "~4k" in u.lower() or "2160" in u.lower()]
+                    fhd_urls = [u for u in mp4s if "~1080.mp4" in u.lower() or "1080p" in u.lower()]
+                    orig_urls = [u for u in mp4s if "~orig.mp4" in u.lower()]
+                    if min_width >= 1920:
+                        preferred = uhd_urls or fhd_urls or orig_urls
+                        if not preferred:
+                            continue
+                    else:
+                        preferred = (
+                            (uhd_urls + fhd_urls) if prefer_4k else (fhd_urls + uhd_urls)
+                        ) or [u for u in mp4s if "~medium.mp4" in u.lower() or "medium" in u.lower()] \
+                          or [u for u in mp4s if "~small.mp4" in u.lower() or "~mobile.mp4" in u.lower()] \
+                          or [u for u in mp4s if "orig" not in u.lower()] \
+                          or mp4s
                     if not preferred:
                         continue
+                    chosen_url = preferred[0]
+                    est_w, est_h = (3840, 2160) if ("~4k" in chosen_url.lower() or "2160" in chosen_url.lower()) else ((1920, 1080) if "1080" in chosen_url.lower() else (0, 0))
                     results.append(MediaCandidate(
                         provider=self.name,
                         asset_id=uid,
                         media_type="video",
-                        url=preferred[0],
+                        url=chosen_url,
                         title=data.get("title", query),
                         license_name="NASA Public Domain (No Copyright)",
+                        width=est_w,
+                        height=est_h,
                     ))
                 else:
-                    links = item.get("links") or []
-                    img_links = [l.get("href") for l in links if l.get("render") == "image" and l.get("href")]
-                    if img_links:
+                    img_url = None
+                    if prefer_4k or min_width >= 1920:
+                        asset_href = item.get("href")
+                        if asset_href:
+                            try:
+                                ar = requests.get(asset_href, headers={"User-Agent": USER_AGENT}, timeout=8)
+                                if ar.status_code == 200:
+                                    imgs = [u for u in ar.json() if isinstance(u, str) and u.lower().endswith((".jpg", ".jpeg", ".png"))]
+                                    big = [u for u in imgs if "~large." in u.lower()] or [u for u in imgs if "~orig." in u.lower()]
+                                    if big:
+                                        img_url = big[0]
+                            except Exception:
+                                pass
+                    if not img_url and min_width < 1920:
+                        links = item.get("links") or []
+                        img_links = [l.get("href") for l in links if l.get("render") == "image" and l.get("href")]
+                        if img_links:
+                            img_url = img_links[0]
+                    if img_url:
                         results.append(MediaCandidate(
                             provider=self.name,
                             asset_id=uid,
                             media_type="image",
-                            url=img_links[0],
+                            url=img_url,
                             title=data.get("title", query),
                             license_name="NASA Public Domain (No Copyright)",
                         ))
@@ -528,7 +635,18 @@ class NasaMediaProvider(BaseProvider):
 class InternetArchiveProvider(BaseProvider):
     name = "internet_archive"
 
-    def search(self, query: str, used_ids: Set[str], limit: int = 5) -> List[MediaCandidate]:
+    def search(
+        self,
+        query: str,
+        used_ids: Set[str],
+        limit: int = 5,
+        exclude_tags: Optional[Set[str]] = None,
+        stop_words: Optional[Set[str]] = None,
+        require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
+    ) -> List[MediaCandidate]:
         try:
             r = requests.get(
                 "https://archive.org/advancedsearch.php",
@@ -551,11 +669,16 @@ class InternetArchiveProvider(BaseProvider):
                 uid = f"{self.name}:{ident}"
                 if uid in used_ids:
                     continue
+                title = str(doc.get("title", ident))
+                if hits_blacklist(title.lower(), exclude_tags) or not matches_whitelist(title.lower(), require_any_tags):
+                    continue
                 mr = requests.get(f"https://archive.org/metadata/{ident}/files", headers={"User-Agent": USER_AGENT}, timeout=10)
                 if mr.status_code != 200:
                     continue
                 files = mr.json().get("result", [])
-                mp4s = [f for f in files if str(f.get("name", "")).lower().endswith(".mp4") and int(f.get("size", 0) or 0) < 150_000_000]
+                mp4s = [f for f in files if str(f.get("name", "")).lower().endswith(".mp4") and int(f.get("size", 0) or 0) < 200_000_000]
+                if min_width >= 1920:
+                    mp4s = [f for f in mp4s if int(f.get("width") or 0) >= min_width and int(f.get("height") or 0) >= min_height]
                 if not mp4s:
                     continue
                 fname = mp4s[0]["name"]
@@ -564,8 +687,10 @@ class InternetArchiveProvider(BaseProvider):
                     asset_id=uid,
                     media_type="video",
                     url=f"https://archive.org/download/{ident}/{fname}",
-                    title=doc.get("title", ident),
+                    title=title,
                     license_name=str(doc.get("licenseurl", "Internet Archive Public Domain")),
+                    width=int(mp4s[0].get("width") or 0),
+                    height=int(mp4s[0].get("height") or 0),
                 ))
                 if len(results) >= limit:
                     break
@@ -585,6 +710,9 @@ class OpenverseProvider(BaseProvider):
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         try:
             r = requests.get(
@@ -601,7 +729,7 @@ class OpenverseProvider(BaseProvider):
                 url = item.get("url")
                 w = int(item.get("width") or 0)
                 h = int(item.get("height") or 0)
-                if not oid or not url or (w and w < 1280) or (w and h and w < h):
+                if not oid or not url or (w and w < max(1280, min_width)) or (min_height and h and h < min_height) or (w and h and w < h):
                     continue
                 uid = f"{self.name}:{oid}"
                 if uid in used_ids:
@@ -623,6 +751,7 @@ class OpenverseProvider(BaseProvider):
                 key=lambda c: (
                     *_relevance_score(query, c.title, stop_words=stop_words),
                     0 if any(s in c.title.lower() for s in ("specimen", "mnhn", "museum", "preserved", "holotype")) else 1,
+                    1 if c.width >= 3840 else 0,
                     1 if c.width >= 1920 else 0,
                     c.width * c.height,
                 ),
@@ -631,6 +760,7 @@ class OpenverseProvider(BaseProvider):
             return _select_available(
                 results, query, used_ids, exclude_tags, limit,
                 stop_words=stop_words, require_any_tags=require_any_tags,
+                min_width=min_width, min_height=min_height, prefer_4k=prefer_4k,
             )
         except Exception:
             return []
@@ -647,6 +777,9 @@ class WikimediaCommonsProvider(BaseProvider):
         exclude_tags: Optional[Set[str]] = None,
         stop_words: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> List[MediaCandidate]:
         try:
             r = requests.get(
@@ -704,7 +837,7 @@ class WikimediaCommonsProvider(BaseProvider):
                 w = int(info.get("width") or 0)
                 h = int(info.get("height") or 0)
                 url = info.get("url")
-                if not url or w < 1280 or w < h:
+                if not url or w < max(1280, min_width) or (min_height and h < min_height) or w < h:
                     continue
                 if mime in {"image/jpeg", "image/png"}:
                     mtype = "image"
@@ -733,6 +866,7 @@ class WikimediaCommonsProvider(BaseProvider):
                 key=lambda c: (
                     *_relevance_score(query, c.title, stop_words=sw),
                     0 if any(s in c.title.lower() for s in ("specimen", "mnhn", "museum", "preserved", "holotype")) else 1,
+                    1 if c.width >= 3840 else 0,
                     1 if c.width >= 1920 else 0,
                     c.width * c.height,
                 ),
@@ -741,6 +875,7 @@ class WikimediaCommonsProvider(BaseProvider):
             return _select_available(
                 results, query, used_ids, exclude_tags, limit,
                 stop_words=stop_words, require_any_tags=require_any_tags,
+                min_width=min_width, min_height=min_height, prefer_4k=prefer_4k,
             )
         except Exception:
             return []
@@ -786,6 +921,9 @@ class MediaHub:
         exclude_tags: Optional[Set[str]] = None,
         require_any_tags: Optional[Set[str]] = None,
         allowed_providers: Optional[Set[str]] = None,
+        min_width: int = 0,
+        min_height: int = 0,
+        prefer_4k: bool = False,
     ) -> Optional[MediaCandidate]:
         eff_exclude = (set(exclude_tags) if exclude_tags else set()) | self.global_forbid_tags
         ordered = list(self.providers)
@@ -807,6 +945,7 @@ class MediaHub:
                         q, used_ids=used_ids, limit=5,
                         exclude_tags=eff_exclude, stop_words=self.stop_words,
                         require_any_tags=eff_req,
+                        min_width=min_width, min_height=min_height, prefer_4k=prefer_4k,
                     )
                 except TypeError:
                     try:

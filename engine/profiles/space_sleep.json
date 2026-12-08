@@ -1,6 +1,8 @@
 {
   "genre": "space_sleep",
   "display_name": "Space Exploration Sleep & Meditative Cosmos",
+  "default_intro_style": "sleep_drift",
+  "recommended_intro_styles": ["sleep_drift", "cinematic_breath"],
   "pacing_mode": "sleep",
   "max_shot_sec": 18.0,
   "skip_rapid_hook_qc": true,

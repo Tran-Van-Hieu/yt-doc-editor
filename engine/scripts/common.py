@@ -4,7 +4,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 from PIL import Image
@@ -143,6 +143,114 @@ def ffprobe_duration(media_path: Path) -> float:
         str(media_path),
     ])
     return float(res.stdout.strip())
+
+
+def ffprobe_dimensions(media_path: Path) -> Tuple[int, int]:
+    """Return native (width, height) pixels for an image or video file; (0, 0) on failure."""
+    if not media_path.exists():
+        return (0, 0)
+    if media_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+        try:
+            with Image.open(media_path) as im:
+                return (int(im.width), int(im.height))
+        except Exception:
+            return (0, 0)
+    try:
+        res = run_cmd([
+            "ffprobe",
+            "-v", "error",
+            "-select_streams", "v:0",
+            "-show_entries", "stream=width,height",
+            "-of", "csv=s=x:p=0",
+            str(media_path),
+        ], check=False)
+        line = (res.stdout or "").strip().splitlines()[0]
+        parts = line.lower().split("x")
+        if len(parts) >= 2:
+            return (int(parts[0].strip()), int(parts[1].strip()))
+    except Exception:
+        pass
+    return (0, 0)
+
+
+INTRO_STYLES: Dict[str, Dict[str, Any]] = {
+    "cold_open_montage": {
+        "enforce_rapid_hook": True,
+        "hook_max_shot_sec": 4.6,
+        "intro_split_step": 3.5,
+        "intro_dissolve": False,
+        "min_hard_cut_pct": 65.0,
+        "description": "0-5s shock + 5-22s rapid montage + 22-32s silence drop -> sub_boom",
+    },
+    "in_medias_res": {
+        "enforce_rapid_hook": False,
+        "hook_max_shot_sec": 9.0,
+        "intro_split_step": 6.5,
+        "intro_dissolve": False,
+        "min_hard_cut_pct": 60.0,
+        "description": "Drop straight into a dramatic turning-point scene with steady holds",
+    },
+    "mystery_question": {
+        "enforce_rapid_hook": False,
+        "hook_max_shot_sec": 7.8,
+        "intro_split_step": 6.0,
+        "intro_dissolve": True,
+        "min_hard_cut_pct": 55.0,
+        "description": "Atmospheric opening + minimalist thesis question graphic + visual reveal",
+    },
+    "archival_dossier": {
+        "enforce_rapid_hook": False,
+        "hook_max_shot_sec": 8.5,
+        "intro_split_step": 6.5,
+        "intro_dissolve": True,
+        "min_hard_cut_pct": 55.0,
+        "description": "Historical/biography archival plates, dossier callout, deliberate pacing",
+    },
+    "cinematic_breath": {
+        "enforce_rapid_hook": False,
+        "hook_max_shot_sec": 10.0,
+        "intro_split_step": 7.5,
+        "intro_dissolve": True,
+        "min_hard_cut_pct": 50.0,
+        "description": "NatGeo/Nova sweeping 4K/1080p slow-burn opening letting voice & music breathe",
+    },
+    "philosophical_quote": {
+        "enforce_rapid_hook": False,
+        "hook_max_shot_sec": 12.0,
+        "intro_split_step": 9.0,
+        "intro_dissolve": True,
+        "min_hard_cut_pct": 40.0,
+        "description": "Minimalist timeless quote + austere classical/nature reflective holds",
+    },
+    "sleep_drift": {
+        "enforce_rapid_hook": False,
+        "hook_max_shot_sec": 18.0,
+        "intro_split_step": 14.0,
+        "intro_dissolve": True,
+        "min_hard_cut_pct": 25.0,
+        "description": "Calm sleep drift (8-18s/shot, 0.7s soft dissolves, zero shock SFX)",
+    },
+}
+
+
+def resolve_intro_style(
+    meta: Dict[str, Any] | None = None,
+    profile: Dict[str, Any] | None = None,
+) -> Tuple[str, Dict[str, Any]]:
+    """Resolve effective intro_style name and config dict from storyboard/timeline + profile."""
+    raw = str((meta or {}).get("intro_style") or "").strip().lower()
+    if raw in INTRO_STYLES:
+        return raw, dict(INTRO_STYLES[raw])
+    prof = profile or {}
+    prof_default = str(prof.get("default_intro_style") or "").strip().lower()
+    if prof_default in INTRO_STYLES:
+        return prof_default, dict(INTRO_STYLES[prof_default])
+    pm = str(prof.get("pacing_mode") or "standard").strip().lower()
+    if pm == "sleep":
+        return "sleep_drift", dict(INTRO_STYLES["sleep_drift"])
+    if pm == "reflective":
+        return "philosophical_quote", dict(INTRO_STYLES["philosophical_quote"])
+    return "cold_open_montage", dict(INTRO_STYLES["cold_open_montage"])
 
 
 def ensure_dirs(*dirs: Path) -> None:

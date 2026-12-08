@@ -1,6 +1,8 @@
 {
   "genre": "psychology_behavior",
   "display_name": "Psychology, Mind & Human Behavior",
+  "default_intro_style": "mystery_question",
+  "recommended_intro_styles": ["mystery_question", "cold_open_montage", "in_medias_res"],
   "provider_priority": [
     "local_custom",
     "pixabay_video",

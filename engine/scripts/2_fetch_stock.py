@@ -12,17 +12,31 @@ from common import (
     ROOT_DIR,
     USER_AGENT,
     ensure_dirs,
+    ffprobe_dimensions,
     ffprobe_duration,
     is_chroma_green_screen_file,
     load_config,
     load_genre_profile,
+    resolve_intro_style,
     resolve_setting_lock,
     run_cmd,
 )
 from media_providers import MediaCandidate, MediaHub
 
 
-MAX_DOWNLOAD_BYTES = 220 * 1024 * 1024
+MAX_DOWNLOAD_BYTES = 280 * 1024 * 1024
+
+
+def _quality_tier(w: int, h: int) -> str:
+    if w >= 3840 or h >= 2160:
+        return "4K"
+    if w >= 2560 or h >= 1440:
+        return "1440p"
+    if w >= 1920 or h >= 1080:
+        return "1080p"
+    if w > 0:
+        return f"{w}x{h}"
+    return "unknown"
 
 
 def download_asset(candidate: MediaCandidate, downloads_dir: Path) -> Path:
@@ -43,14 +57,14 @@ def download_asset(candidate: MediaCandidate, downloads_dir: Path) -> Path:
             r.raise_for_status()
             clen = int(r.headers.get("Content-Length") or 0)
             if clen > MAX_DOWNLOAD_BYTES:
-                raise RuntimeError(f"Asset too large ({clen / 1048576:.1f} MB > 220 MB): {candidate.url}")
+                raise RuntimeError(f"Asset too large ({clen / 1048576:.1f} MB > 280 MB): {candidate.url}")
             downloaded = 0
             with open(tmp_dest, "wb") as f:
                 for chunk in r.iter_content(chunk_size=65536):
                     if chunk:
                         downloaded += len(chunk)
                         if downloaded > MAX_DOWNLOAD_BYTES:
-                            raise RuntimeError(f"Download exceeded 220 MB cap: {candidate.url}")
+                            raise RuntimeError(f"Download exceeded 280 MB cap: {candidate.url}")
                         f.write(chunk)
         tmp_dest.replace(dest)
     except Exception:
@@ -96,7 +110,7 @@ def normalize_media(
         src_dur = ffprobe_duration(src)
         clip_len = req_len
         vf = (
-            "scale=1920:1080:force_original_aspect_ratio=increase,"
+            "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
             "crop=1920:1080,eq=contrast=1.03:saturation=1.02:gamma=0.98,fps=30,format=yuv420p"
         )
         base_args = [
@@ -122,7 +136,7 @@ def normalize_media(
     if preserve_aspect:
         run_cmd(["ffmpeg", "-y", "-i", str(src), "-q:v", "1", str(out_path)])
     else:
-        vf = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,eq=contrast=1.03:saturation=1.02:gamma=0.98"
+        vf = "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,eq=contrast=1.03:saturation=1.02:gamma=0.98"
         if _is_bright_specimen(src, title_hint):
             vf += ",vignette=PI/4.2,eq=brightness=-0.06:contrast=1.06"
         run_cmd(["ffmpeg", "-y", "-i", str(src), "-vf", vf, "-q:v", "1", str(out_path)])
@@ -148,11 +162,15 @@ def resolve_hero_shot(
         hero_path, src_mtype, out_stem, media_out_dir, target_dur,
         prev_sig=prev_sig, source_sig=src_sig, title_hint=hero_path.name,
     )
+    raw_w, raw_h = ffprobe_dimensions(hero_path)
     out_mtype = "video" if norm_file.suffix.lower() == ".mp4" else "image"
     return {
         "provider": "ai_hero_video" if out_mtype == "video" else "ai_hero_image",
         "asset_id": f"ai_hero:{hero_path.name}",
         "source_sig": src_sig,
+        "source_width": raw_w,
+        "source_height": raw_h,
+        "source_quality_tier": _quality_tier(raw_w, raw_h),
         "media_type": out_mtype,
         "url": str(hero_path),
         "title": hero_path.stem.replace("_", " "),
@@ -199,6 +217,10 @@ def fetch_single(
     require_any_tags: Optional[Set[str]] = None,
     blocked_ids: Optional[Set[str]] = None,
     blocked_path: Optional[Path] = None,
+    min_width: int = 0,
+    min_height: int = 0,
+    prefer_4k: bool = False,
+    is_intro_wow: bool = False,
 ) -> Dict[str, Any]:
     counts = use_counts if use_counts is not None else Counter()
     exhausted = {aid for aid, cnt in counts.items() if cnt >= 2}
@@ -209,9 +231,18 @@ def fetch_single(
         safe_queries.append(fallback_query)
     raw_file = None
     candidate = None
+    raw_w, raw_h = 0, 0
     failed_ids: Set[str] = set(hard_blocked)
     for attempt in range(16):
-        if preferred_provider:
+        if is_intro_wow:
+            stages = [
+                (preferred_provider, {preferred_provider} if preferred_provider else {"local_custom", "pixabay_video", "pexels", "nasa_media"}, search_used | failed_ids),
+                (None, {"local_custom", "pixabay_video", "pexels", "nasa_media"}, search_used | failed_ids),
+                (None, {"pixabay_photo", "wikimedia_commons", "openverse"}, search_used | failed_ids),
+                (None, None, search_used | failed_ids),
+                (None, None, exhausted | failed_ids),
+            ]
+        elif preferred_provider:
             stages = [
                 (preferred_provider, {preferred_provider}, search_used | failed_ids),
                 (preferred_provider, {preferred_provider}, exhausted | failed_ids),
@@ -235,6 +266,9 @@ def fetch_single(
                 exclude_tags=exclude_tags,
                 require_any_tags=require_any_tags,
                 allowed_providers=st_allowed,
+                min_width=min_width,
+                min_height=min_height,
+                prefer_4k=prefer_4k,
             )
             if candidate:
                 break
@@ -254,6 +288,15 @@ def fetch_single(
                 candidate = None
                 raw_file = None
                 continue
+            raw_w, raw_h = ffprobe_dimensions(raw_file)
+            if (min_width and raw_w and raw_w < min_width) or (min_height and raw_h and raw_h < min_height) or (is_intro_wow and (raw_w < 1920 or raw_h < 1080)):
+                print(f"[stock] REJECT intro shot <{min_width}x{min_height} ({raw_w}x{raw_h}): {candidate.asset_id}")
+                failed_ids.add(candidate.asset_id)
+                search_used.add(candidate.asset_id)
+                used_ids.add(candidate.asset_id)
+                candidate = None
+                raw_file = None
+                continue
             break
         except Exception as exc:
             print(f"[stock] WARN: candidate {candidate.asset_id} failed ({exc}); trying next...")
@@ -262,10 +305,12 @@ def fetch_single(
             used_ids.add(candidate.asset_id)
             candidate = None
     if not candidate or not raw_file:
-        raise RuntimeError(f"No media found for {out_stem} queries={queries}")
+        raise RuntimeError(f"No media found for {out_stem} queries={queries} (min_res={min_width}x{min_height})")
     if not allow_reuse:
         used_ids.add(candidate.asset_id)
     counts[candidate.asset_id] += 1
+    eff_w = raw_w or int(candidate.width or 0)
+    eff_h = raw_h or int(candidate.height or 0)
     src_sig = hashlib.sha256(f"v2:{candidate.asset_id}:{candidate.media_type}".encode("utf-8")).hexdigest()[:16]
     prev_sig = (media_index or {}).get(out_stem, {}).get("source_sig")
     norm_file = normalize_media(
@@ -277,6 +322,10 @@ def fetch_single(
         "provider": candidate.provider,
         "asset_id": candidate.asset_id,
         "source_sig": src_sig,
+        "source_width": eff_w,
+        "source_height": eff_h,
+        "source_quality_tier": _quality_tier(eff_w, eff_h),
+        "is_intro_wow": is_intro_wow,
         "media_type": out_mtype,
         "url": candidate.url,
         "title": candidate.title,
@@ -290,6 +339,8 @@ def fetch_stock_for_episode(storyboard_path: Path, timeline_path: Path | None = 
     storyboard = json.loads(storyboard_path.read_text(encoding="utf-8"))
     episode_id = storyboard["episode_id"]
     profile = load_genre_profile(storyboard.get("genre"))
+    intro_style_name, intro_cfg = resolve_intro_style(storyboard, profile)
+    print(f"[stock] Intro style={intro_style_name} (rapid_hook={intro_cfg['enforce_rapid_hook']}) | First-3 intro stock gate: min 1080p, 4K preferred")
     timeline_info: Dict[int, Dict[str, float]] = {}
     if timeline_path and timeline_path.exists():
         tl = json.loads(timeline_path.read_text(encoding="utf-8"))
@@ -319,6 +370,7 @@ def fetch_stock_for_episode(storyboard_path: Path, timeline_path: Path | None = 
     used_ids: Set[str] = set()
     use_counts: Counter[str] = Counter()
     beat_media: Dict[str, Any] = {}
+    intro_stock_shots_fetched = 0
 
     for beat in storyboard["beats"]:
         bid = int(beat["id"])
@@ -340,17 +392,20 @@ def fetch_stock_for_episode(storyboard_path: Path, timeline_path: Path | None = 
         require_any_tags = lock_cfg["require_any_tags"] or None
         lock_fb = lock_cfg["fallback_query"]
 
-        # Minimum pacing shots required (respect profile sleep/reflective pacing vs rapid documentary cuts)
+        # Minimum pacing shots required (respect profile & intro_style pacing vs rapid cold-open cuts)
         max_shot_sec = float(profile.get("max_shot_sec", 7.5))
         skip_rapid_hook = bool(profile.get("skip_rapid_hook_qc", False))
         min_shots = 1
         if is_pure_stock and not allow_long_shot:
-            if not skip_rapid_hook and beat_start < 30.0 and target_dur > 4.0:
+            if intro_cfg["enforce_rapid_hook"] and not skip_rapid_hook and beat_start < 30.0 and target_dur > 4.0:
                 min_shots = min(3, max(2, int(math.ceil(target_dur / 3.5))))
+            elif beat_start < 30.0 and target_dur > float(intro_cfg["hook_max_shot_sec"]):
+                step_sec = max(2.0, float(intro_cfg["intro_split_step"]))
+                min_shots = min(3, max(2, int(math.ceil(target_dur / step_sec))))
             elif target_dur > max_shot_sec:
                 step_sec = max(1.0, max_shot_sec - 1.0)
                 min_shots = min(3, max(2, int(math.ceil(target_dur / step_sec))))
-        if beat.get("hook_montage") and directed_shots:
+        if beat.get("hook_montage") and directed_shots and intro_cfg["enforce_rapid_hook"]:
             min_shots = max(min_shots, len(directed_shots))
 
         if directed_shots:
@@ -383,6 +438,7 @@ def fetch_stock_for_episode(storyboard_path: Path, timeline_path: Path | None = 
             if hero_asset:
                 info = resolve_hero_shot(hero_asset, shot_stem, media_out_dir, sub_dur, media_index)
             else:
+                is_intro_wow = intro_stock_shots_fetched < 3
                 q_list = [spec["query"]] + list(spec.get("fallback", []))
                 info = fetch_single(
                     hub, q_list, used_ids, spec.get("provider"), shot_stem,
@@ -394,14 +450,22 @@ def fetch_stock_for_episode(storyboard_path: Path, timeline_path: Path | None = 
                     require_any_tags=require_any_tags,
                     blocked_ids=blocked_ids,
                     blocked_path=blocked_path,
+                    min_width=1920 if is_intro_wow else 0,
+                    min_height=1080 if is_intro_wow else 0,
+                    prefer_4k=is_intro_wow,
+                    is_intro_wow=is_intro_wow,
                 )
+                if is_intro_wow:
+                    intro_stock_shots_fetched += 1
             media_index[shot_stem] = info
             split_clips.append(info["public_path"])
+            qt = info.get("source_quality_tier", "")
+            wow_tag = f" [INTRO WOW | {qt}]" if info.get("is_intro_wow") else (f" [{qt}]" if qt and qt != "unknown" else "")
             if k == 0:
                 primary_info = info
-                print(f"[stock] beat {bid:02d} <- {info['provider']} ({info['media_type']}): {info['public_path']}")
+                print(f"[stock] beat {bid:02d}{wow_tag} <- {info['provider']} ({info['media_type']}): {info['public_path']}")
             else:
-                print(f"[stock] beat {bid:02d} [shot {k + 1}/{num_shots}] <- {info['provider']} ({info['media_type']}): {info['public_path']}")
+                print(f"[stock] beat {bid:02d} [shot {k + 1}/{num_shots}]{wow_tag} <- {info['provider']} ({info['media_type']}): {info['public_path']}")
 
         assert primary_info is not None
         entry: Dict[str, Any] = {

@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-from common import ROOT_DIR, ensure_dirs, is_chroma_green_screen_image, load_config, load_genre_profile, resolve_capcut_draft_root, resolve_setting_lock
+from common import ROOT_DIR, ensure_dirs, is_chroma_green_screen_image, load_config, load_genre_profile, resolve_capcut_draft_root, resolve_intro_style, resolve_setting_lock
 from media_providers import BLOCKED_STOCK_TAGS, hits_blacklist, matches_whitelist
 
 
@@ -226,28 +226,31 @@ def render_remotion_showcase_sheet(
     video_segs: List[Dict[str, Any]],
     video_mats: Dict[str, Dict[str, Any]],
     remotion_dir: str,
+    hyperframes_dir: str,
     out_dir: Path,
     ep_id: str,
     tmp_dir: Path,
 ) -> Path | None:
-    """Render showcase contact sheet covering all Remotion graphics segments on the timeline."""
-    rem_segs = []
+    """Render showcase contact sheet covering all Remotion and HyperFrames graphic segments on the timeline."""
+    gfx_segs = []
     for i, s in enumerate(video_segs):
         mat = video_mats.get(s["material_id"], {})
         mp = str(mat.get("path", "")).lower()
-        if remotion_dir in mp:
-            rem_segs.append((i, s, Path(mat.get("path", ""))))
-    if not rem_segs:
+        if hyperframes_dir in mp:
+            gfx_segs.append((i, s, Path(mat.get("path", "")), "HF"))
+        elif remotion_dir in mp:
+            gfx_segs.append((i, s, Path(mat.get("path", "")), "REM"))
+    if not gfx_segs:
         return None
     cols = 3
-    rows = max(1, (len(rem_segs) + cols - 1) // cols)
+    rows = max(1, (len(gfx_segs) + cols - 1) // cols)
     cell_w, cell_h, hdr_h = 640, 360, 44
     canvas = Image.new("RGB", (cols * cell_w, hdr_h + rows * cell_h), (12, 16, 22))
     draw = ImageDraw.Draw(canvas)
     title_font = load_font(20)
-    badge_font = load_font(15)
-    draw.text((16, 12), f"QC REMOTION SHOWCASE ({len(rem_segs)} scenes) - {ep_id}", fill=(242, 239, 233), font=title_font)
-    for k, (idx, seg, clip_path) in enumerate(rem_segs):
+    badge_font = load_font(12)
+    draw.text((16, 12), f"QC GRAPHICS SHOWCASE (Remotion + HyperFrames, {len(gfx_segs)} scenes) - {ep_id}", fill=(242, 239, 233), font=title_font)
+    for k, (idx, seg, clip_path, engine_tag) in enumerate(gfx_segs):
         c, r = k % cols, k // cols
         x0, y0 = c * cell_w, hdr_h + r * cell_h
         dur_sec = seg["target_timerange"]["duration"] / 1e6
@@ -256,9 +259,9 @@ def render_remotion_showcase_sheet(
         if clip_path.exists() and extract_video_frame(clip_path, src_st + dur_sec * 0.5, tmp_png):
             thumb = Image.open(tmp_png).convert("RGB").resize((cell_w, cell_h), Image.Resampling.LANCZOS)
             canvas.paste(thumb, (x0, y0))
-        badge = f"#{idx:03d} ({dur_sec:.1f}s) {clip_path.name[:34]}"
-        draw.rectangle([x0 + 6, y0 + 6, x0 + 460, y0 + 30], fill=(10, 14, 22))
-        draw.text((x0 + 12, y0 + 10), badge, fill=(229, 169, 59), font=badge_font)
+        badge = f"[{engine_tag}] #{idx:03d} ({dur_sec:.1f}s) {clip_path.name[:28]}"
+        draw.rectangle([x0 + 4, y0 + 2, x0 + 430, y0 + 20], fill=(10, 14, 22))
+        draw.text((x0 + 8, y0 + 4), badge, fill=(103, 200, 255) if engine_tag == "HF" else (229, 169, 59), font=badge_font)
         draw.rectangle([x0, y0, x0 + cell_w - 1, y0 + cell_h - 1], outline=(42, 50, 64), width=1)
     out_p = out_dir / f"qc_remotion_showcase_{ep_id}.png"
     canvas.save(out_p)
@@ -270,6 +273,7 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
     tl = json.loads(timeline_path.read_text(encoding="utf-8"))
     ep_id = tl["episode_id"]
     profile = load_genre_profile(tl.get("genre"))
+    intro_style_name, intro_cfg = resolve_intro_style(tl, profile)
     draft = json.loads(draft_path.read_text(encoding="utf-8"))
     clips_manifest = json.loads(clips_path.read_text(encoding="utf-8")) if clips_path.exists() else {}
 
@@ -291,8 +295,9 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
     tmats = {m["id"]: m for m in draft["materials"].get("texts", [])}
     transitions = draft["materials"].get("transitions", [])
 
-    # Build set of Remotion vs direct stock paths
+    # Build set of rendered graphic paths (Remotion & HyperFrames) vs direct stock paths
     remotion_dir = str((ROOT_DIR / "build" / "remotion_clips").resolve()).lower()
+    hyperframes_dir = str((ROOT_DIR / "build" / "hyperframes_clips").resolve()).lower()
 
     failures: List[str] = []
 
@@ -332,8 +337,8 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
     mp4_bad_kf: List[int] = []
     tl_beats = tl.get("beats", [])
     prof_max_shot = float(profile.get("max_shot_sec", 7.60))
-    skip_rapid_hook = bool(profile.get("skip_rapid_hook_qc", False))
-    min_hard_cut_pct = float(profile.get("min_hard_cut_pct", 65.0))
+    skip_rapid_hook = bool(profile.get("skip_rapid_hook_qc", False)) or (not bool(intro_cfg.get("enforce_rapid_hook", True)))
+    min_hard_cut_pct = min(float(profile.get("min_hard_cut_pct", 65.0)), float(intro_cfg.get("min_hard_cut_pct", 65.0)))
 
     def _beat_for_time(t_s: float) -> Dict[str, Any]:
         for b in tl_beats:
@@ -345,11 +350,12 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
         dur = s["target_timerange"]["duration"] / 1e6
         st = s["target_timerange"]["start"] / 1e6
         mat_path = str(vmats.get(s["material_id"], {}).get("path", "")).lower()
-        is_stock = remotion_dir not in mat_path
+        is_stock = (remotion_dir not in mat_path) and (hyperframes_dir not in mat_path)
         is_photo = mat_path.endswith((".jpg", ".jpeg", ".png"))
         b_meta = _beat_for_time(st)
         allow_long = bool(b_meta.get("allow_long_shot", False))
-        max_allow = max(prof_max_shot, 10.50 if allow_long else prof_max_shot)
+        eff_prof_max = max(prof_max_shot, float(intro_cfg.get("hook_max_shot_sec", prof_max_shot)) if st < 30.0 else 0.0)
+        max_allow = max(eff_prof_max, 10.50 if allow_long else eff_prof_max)
 
         spd = float(s.get("speed", 1.0) or 1.0)
         if spd < 0.97:
@@ -474,7 +480,7 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
     hook_times = [1.5, 4.5, 8.0, 11.5, 15.0, 18.5, 22.0, 25.5, 29.0]
     min_hook_luma = render_contact_sheet(
         hook_times, 3, 3,
-        f"QC HOOK 30s (2-4s/shot) - {ep_id}",
+        f"QC INTRO 30s [{intro_style_name}] - {ep_id}",
         vsegs, vmats, sub_segs, tmats, hook_sheet, tmp_dir,
     )
 
@@ -513,7 +519,7 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
     if min_luma_all < 6.0:
         failures.append(f"Gate 5 VISUAL: near-black frame detected (min luma={min_luma_all:.1f})")
     all_shot_pages, chroma_hits = render_all_shots_audit_sheets(vsegs, vmats, out_dir, ep_id, tmp_dir)
-    rem_showcase_sheet = render_remotion_showcase_sheet(vsegs, vmats, remotion_dir, out_dir, ep_id, tmp_dir)
+    rem_showcase_sheet = render_remotion_showcase_sheet(vsegs, vmats, remotion_dir, hyperframes_dir, out_dir, ep_id, tmp_dir)
     if chroma_hits:
         failures.append(f"Gate 5 CHROMA: {len(chroma_hits)} green-screen frames detected ({chroma_hits[:5]})")
 
@@ -529,6 +535,11 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
     over_reused: List[str] = []
     photo_seg_count = 0
     fhd_video_count = 0
+    top3_checked = 0
+    top3_ok = 0
+    top3_4k = 0
+    top3_fhd = 0
+    top3_bad: List[str] = []
     global_ban = set(BLOCKED_STOCK_TAGS) | {str(w).lower() for w in profile.get("global_forbid_tags", [])}
 
     if sb_path.exists() and mm_path.exists() and mi_path.exists():
@@ -538,7 +549,7 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
         mi = json.loads(mi_path.read_text(encoding="utf-8"))
         asset_use = Counter()
 
-        for bid_str, m_entry in mm.items():
+        for bid_str, m_entry in sorted(mm.items(), key=lambda kv: int(kv[0])):
             bid = int(bid_str)
             b_meta = sb_beats.get(bid, {})
             if b_meta.get("scene") not in ("NaturalStockScene", "MoodyStockScene") and not b_meta.get("bg_query"):
@@ -556,6 +567,19 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
                 aid = str(info.get("asset_id", stem))
                 if not b_meta.get("allow_reuse"):
                     asset_use[aid] += 1
+
+                if b_meta.get("scene") in ("NaturalStockScene", "MoodyStockScene") and prov not in ("ai_hero_image", "ai_hero_video") and top3_checked < 3:
+                    top3_checked += 1
+                    sw = int(info.get("source_width") or 0)
+                    sh = int(info.get("source_height") or 0)
+                    if sw > 0 and (sw < 1920 or sh < 1080):
+                        top3_bad.append(f"#{top3_checked} {stem}={sw}x{sh}")
+                    elif sw >= 1920 and sh >= 1080:
+                        top3_ok += 1
+                        if sw >= 3840 or sh >= 2160:
+                            top3_4k += 1
+                        else:
+                            top3_fhd += 1
 
                 bad_b = hits_blacklist(title, global_ban)
                 if bad_b:
@@ -592,9 +616,11 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
         failures.append(f"Gate 6 ZERO-JITTER: {len(jitter_mp4_imgs)} image assets still baked as zoompan mp4 ({jitter_mp4_imgs[:3]})")
     if over_reused:
         failures.append(f"Gate 6 REUSE CAP: {len(over_reused)} assets used >2x ({over_reused[:3]})")
+    if top3_bad:
+        failures.append(f"Gate 6 INTRO WOW: intro top-3 stock below 1920x1080 ({top3_bad})")
 
     print("\n" + "=" * 68)
-    print(f"EDITOR QC REPORT: {ep_id} [genre={profile.get('genre', 'default')}]")
+    print(f"EDITOR QC REPORT: {ep_id} [genre={profile.get('genre', 'default')} | intro={intro_style_name}]")
     print("=" * 68)
     print(f"Gate 1 [SYNC/BREATH]: video={main_end:.2f}s | narr_end={narr_end:.2f}s | drift={drift:.3f}s | voice_clips={len(narr_segs)} | breathing={breathing_sec:.1f}s ({breathing_pct:.1f}%)")
     print(f"Gate 2 [PACING/MOTN]: shots={len(vsegs)} | hard_cuts={hard_cut_pct:.1f}% ({total_cuts - len(transitions)}/{total_cuts}) | trans={len(transitions)} | mp4_kf_err={len(mp4_bad_kf)}")
@@ -603,6 +629,7 @@ def run_editor_qc(draft_path: Path, timeline_path: Path, clips_path: Path) -> bo
     print(f"Gate 4 [SUBS/HUD]   : cues={len(sub_segs)} (max={max_sub_chars}c/{max_sub_lines}L, y={min_y:.2f}) | hud_callouts={len(hud_segs)} | grades={grade_seg_count}")
     print(f"Gate 5 [VISUAL QC]  : bad_res={len(bad_res)} | chroma_err={len(chroma_hits)} | min_luma={min_luma_all:.1f} | all_shot_pages={len(all_shot_pages)}")
     print(f"Gate 6 [LOCK/JITTER]: audited={total_audited_shots} | blocked={len(blocked_hits)} | lock_err={len(setting_lock_hits)} | wl_err={len(whitelist_misses)} | native_photos={photo_seg_count} | zoompan_err={len(jitter_mp4_imgs)} | reuse>2x={len(over_reused)}")
+    print(f"Gate 6 [INTRO WOW]  : intro_style={intro_style_name} | top3_stock={top3_ok}/{top3_checked} >=1080p ({top3_4k}x 4K, {top3_fhd}x 1080p)")
     print(f"  -> Hook sheet     : {hook_sheet}")
     print(f"  -> Semantic sheet : {sem_sheet}")
     print(f"  -> Full audit     : {audit_sheet}")

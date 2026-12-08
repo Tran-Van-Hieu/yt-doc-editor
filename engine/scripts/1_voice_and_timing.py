@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 import requests
 
-from common import ROOT_DIR, ensure_dirs, ffprobe_duration, load_config, load_env, load_genre_profile, run_cmd
+from common import ROOT_DIR, ensure_dirs, ffprobe_duration, load_config, load_env, load_genre_profile, resolve_intro_style, run_cmd
 
 
 def format_srt_ts(seconds: float) -> str:
@@ -289,6 +289,8 @@ def _beat_sequence_fields(beat: Dict[str, Any]) -> Dict[str, Any]:
         "silence_drop",
         "hook_montage",
         "sfx_cues",
+        "render_engine",
+        "hf_template",
     ):
         if beat.get(key) is not None:
             out[key] = beat[key]
@@ -831,6 +833,7 @@ def run_voice_and_timing(
     episode_id = storyboard["episode_id"]
     profile = load_genre_profile(storyboard.get("genre"))
     pacing_mode = str(profile.get("pacing_mode", "standard"))
+    intro_style_name, _ = resolve_intro_style(storyboard, profile)
 
     cache_voice = ROOT_DIR / "cache" / "voice"
     build_dir = out_build_dir.resolve() if out_build_dir else (ROOT_DIR / "build")
@@ -869,6 +872,7 @@ def run_voice_and_timing(
     timeline = {
         "episode_id": episode_id,
         "genre": storyboard.get("genre", "science_nature"),
+        "intro_style": intro_style_name,
         "title": storyboard["title"],
         "fps": fps,
         "total_duration_sec": round(master_dur, 4),

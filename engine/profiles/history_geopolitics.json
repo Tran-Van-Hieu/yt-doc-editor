@@ -1,6 +1,8 @@
 {
   "genre": "history_geopolitics",
   "display_name": "History, War & Geopolitics Documentary",
+  "default_intro_style": "archival_dossier",
+  "recommended_intro_styles": ["archival_dossier", "in_medias_res", "cold_open_montage"],
   "provider_priority": [
     "local_custom",
     "wikimedia_commons",

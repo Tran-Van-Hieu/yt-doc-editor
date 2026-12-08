@@ -1,12 +1,12 @@
 {
   "name": "yt-doc-editor",
   "displayName": "YouTube Documentary Editor",
-  "version": "3.0.0",
-  "description": "Portable self-contained YouTube documentary pure video editor (CapCut PC): auto-discovers CapCut Drafts & bootstraps new machines, ingests verbatim .txt scripts, continuous or split user voiceovers (offline faster-whisper + silence-snapped splits), user/Gemini-Web BGM, Epidemic Sound MCP exclusively for SFX, free stock + Gemini Ultra/Pro images & videos, and delivers a QC-verified CapCut PC draft plus clean toggleable .srt.",
+  "version": "4.0.0",
+  "description": "Portable self-contained YouTube documentary pure video editor (CapCut PC): auto-discovers CapCut Drafts, supports 7 Intro Styles, enforces 4K-first / min-1080p Wow quality on the first 3 intro stock shots, pairs minimalist GSAP/Canvas HyperFrames templates with Remotion fallback, aligns verbatim scripts + continuous/split voiceovers via offline faster-whisper, separates user/Gemini-Web BGM from Epidemic Sound MCP SFX, and delivers a 6-Gate QC verified CapCut draft + clean .srt.",
   "logo": "./assets/logo.svg",
   "suggestedPrompts": [
-    "Kiểm tra máy mới & khởi tạo môi trường cho plugin yt-doc-editor (tìm CapCut PC, Python, FFmpeg, Remotion, API keys)",
-    "Edit video mới bằng yt-doc-editor: chủ đề <space_sleep / wildlife_nature / war_history / biography_history / stoic_philosophy>, script=\"...txt\", voice=\"...\", bgm=\"...\", SFX Epidemic Sound",
-    "Chạy lại QC 6 cổng và tự soi 100% contact-sheet + Remotion showcase cho project CapCut hiện tại"
+    "Kiểm tra máy mới & khởi tạo môi trường cho plugin yt-doc-editor v4.0.0 (CapCut PC, FFmpeg, Node >=22.19, HyperFrames, Remotion, API keys)",
+    "Edit video mới bằng yt-doc-editor v4: chủ đề <space_cosmos / wildlife_nature / war_history / stoic_philosophy>, intro_style=\"cinematic_breath\", script=\"...txt\", voice=\"...\", bgm=\"...\", SFX Epidemic Sound",
+    "Chạy lại QC 6 cổng (gồm Intro Top-3 4K/1080p & HyperFrames showcase) cho project CapCut hiện tại"
   ]
 }

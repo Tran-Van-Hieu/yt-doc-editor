@@ -1,6 +1,8 @@
 {
   "genre": "stoic_philosophy",
   "display_name": "Stoic Philosophy & Contemplative Essays",
+  "default_intro_style": "philosophical_quote",
+  "recommended_intro_styles": ["philosophical_quote", "cinematic_breath", "mystery_question"],
   "pacing_mode": "reflective",
   "max_shot_sec": 12.0,
   "skip_rapid_hook_qc": true,

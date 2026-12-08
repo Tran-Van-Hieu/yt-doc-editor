@@ -58,20 +58,20 @@ export const DataChartScene: React.FC<DataChartProps> = ({
 
       {variant === "comparison_bars" &&
         renderEditorialTitle(
-          "The Brain’s Energy Share",
-          "Percentage of total human body weight compared against daily metabolic energy consumed"
+          title || "The Brain’s Energy Share",
+          subtitle || "Percentage of total human body weight compared against daily metabolic energy consumed"
         )}
 
       {variant === "energy_meter" &&
         renderEditorialTitle(
-          "Active Focus vs. Doing Nothing",
-          "Resting-state brain energy consumption drops only marginally when switching to idle mode"
+          title || "Active Focus vs. Doing Nothing",
+          subtitle || "Resting-state brain energy consumption drops only marginally when switching to idle mode"
         )}
 
       {variant === "big_stat" &&
         renderEditorialTitle(
-          "The Hidden Cost of One Interruption",
-          toTitleCase(title || "Cognitive recovery time")
+          title || "The Hidden Cost of One Interruption",
+          subtitle || toTitleCase(title || "Cognitive recovery time")
         )}
 
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "180px 140px 90px" }}>
@@ -95,8 +95,7 @@ export const DataChartScene: React.FC<DataChartProps> = ({
               const pct = (item.value / item.max) * 84 * t;
               const numDisplay = Math.round(item.value * t);
               const barColor = item.highlight ? THEME.accent : THEME.slateBar;
-              const cleanLabel =
-                idx === 0 ? "Share of Body Weight" : "Share of Total Energy Consumed";
+              const cleanLabel = item.label || (idx === 0 ? "Share of Body Weight" : "Share of Total Energy Consumed");
 
               return (
                 <div key={item.label}>

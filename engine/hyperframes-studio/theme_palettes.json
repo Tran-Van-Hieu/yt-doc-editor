@@ -1,0 +1,112 @@
+{
+  "science_nature": {
+    "bg": "#060911",
+    "bgDeep": "#03050A",
+    "glowRgb": "79, 209, 232",
+    "accent": "#E5AA42",
+    "accentRgb": "229, 170, 66",
+    "secondary": "#4FD1E8",
+    "secondaryRgb": "79, 209, 232",
+    "text": "#F2EFE9",
+    "muted": "#9AA5B6"
+  },
+  "space_cosmos": {
+    "bg": "#04060D",
+    "bgDeep": "#020307",
+    "glowRgb": "103, 200, 255",
+    "accent": "#E5AA42",
+    "accentRgb": "229, 170, 66",
+    "secondary": "#67C8FF",
+    "secondaryRgb": "103, 200, 255",
+    "text": "#F2EFE9",
+    "muted": "#96A2B8"
+  },
+  "space_sleep": {
+    "bg": "#020409",
+    "bgDeep": "#010205",
+    "glowRgb": "90, 139, 181",
+    "accent": "#C7A770",
+    "accentRgb": "199, 167, 112",
+    "secondary": "#6D9BC3",
+    "secondaryRgb": "109, 155, 195",
+    "text": "#E6E2D8",
+    "muted": "#8390A6"
+  },
+  "wildlife_nature": {
+    "bg": "#060B09",
+    "bgDeep": "#030605",
+    "glowRgb": "86, 184, 148",
+    "accent": "#E0AA46",
+    "accentRgb": "224, 170, 70",
+    "secondary": "#56B894",
+    "secondaryRgb": "86, 184, 148",
+    "text": "#EFECE4",
+    "muted": "#93A19A"
+  },
+  "war_history": {
+    "bg": "#0C0A08",
+    "bgDeep": "#060504",
+    "glowRgb": "201, 141, 62",
+    "accent": "#D49542",
+    "accentRgb": "212, 149, 66",
+    "secondary": "#C95246",
+    "secondaryRgb": "201, 82, 70",
+    "text": "#EFE9DC",
+    "muted": "#9E968C"
+  },
+  "biography_history": {
+    "bg": "#0D0B09",
+    "bgDeep": "#060504",
+    "glowRgb": "214, 161, 74",
+    "accent": "#DCA64B",
+    "accentRgb": "220, 166, 75",
+    "secondary": "#C5B49A",
+    "secondaryRgb": "197, 180, 154",
+    "text": "#F0EAE0",
+    "muted": "#A29889"
+  },
+  "history_geopolitics": {
+    "bg": "#0D0B09",
+    "bgDeep": "#060504",
+    "glowRgb": "214, 161, 74",
+    "accent": "#D9A248",
+    "accentRgb": "217, 162, 72",
+    "secondary": "#BFA988",
+    "secondaryRgb": "191, 169, 136",
+    "text": "#EFE9DC",
+    "muted": "#9E9587"
+  },
+  "stoic_philosophy": {
+    "bg": "#0A0908",
+    "bgDeep": "#050404",
+    "glowRgb": "216, 174, 102",
+    "accent": "#D8AE66",
+    "accentRgb": "216, 174, 102",
+    "secondary": "#C5BDAE",
+    "secondaryRgb": "197, 189, 174",
+    "text": "#F1ECE2",
+    "muted": "#9E9689"
+  },
+  "finance_economy": {
+    "bg": "#070B10",
+    "bgDeep": "#030508",
+    "glowRgb": "56, 184, 137",
+    "accent": "#38B889",
+    "accentRgb": "56, 184, 137",
+    "secondary": "#E5AA42",
+    "secondaryRgb": "229, 170, 66",
+    "text": "#EEF1F4",
+    "muted": "#919CAD"
+  },
+  "psychology_behavior": {
+    "bg": "#0A0910",
+    "bgDeep": "#050408",
+    "glowRgb": "157, 136, 217",
+    "accent": "#DF9F45",
+    "accentRgb": "223, 159, 69",
+    "secondary": "#9D88D9",
+    "secondaryRgb": "157, 136, 217",
+    "text": "#F0ECE3",
+    "muted": "#9993A8"
+  }
+}

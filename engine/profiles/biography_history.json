@@ -1,6 +1,8 @@
 {
   "genre": "biography_history",
   "display_name": "Historical Biography & Life Portrait",
+  "default_intro_style": "archival_dossier",
+  "recommended_intro_styles": ["archival_dossier", "in_medias_res", "philosophical_quote"],
   "provider_priority": [
     "local_custom",
     "wikimedia_commons",

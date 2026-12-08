@@ -1,6 +1,8 @@
 {
   "genre": "science_nature",
   "display_name": "Science, Ocean & Earth Documentary",
+  "default_intro_style": "mystery_question",
+  "recommended_intro_styles": ["mystery_question", "cold_open_montage", "cinematic_breath"],
   "provider_priority": [
     "local_custom",
     "pixabay_video",

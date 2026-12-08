@@ -2,11 +2,12 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ENGINE_ROOT = SCRIPT_DIR.parent
@@ -40,6 +41,11 @@ def init_workspace(workspace: Path, pack_only: bool = False) -> Path:
         ENGINE_ROOT / "remotion-studio",
         ws / "remotion-studio",
         {"node_modules", ".remotion", "out", "dist", "media"},
+    )
+    _copy_tree_filtered(
+        ENGINE_ROOT / "hyperframes-studio",
+        ws / "hyperframes-studio",
+        {"node_modules", ".hyperframes", "scenes", "tmp_render", "out"},
     )
 
     for rel in ("config.template.json", "requirements.txt", ".env.example", "WORKFLOW_SOP.md"):
@@ -114,7 +120,39 @@ def run_auto_install(workspace: Path) -> Dict[str, Any]:
             results["notes"].append(f"npm install failed: {(nproc.stderr or nproc.stdout)[-300:]}")
     elif node_mods.exists():
         results["npm"] = "already_present"
+
+    hf_dir = workspace / "hyperframes-studio"
+    hf_nm = hf_dir / "node_modules"
+    node_ver = _node_version_tuple()
+    if (hf_dir / "package.json").exists() and shutil.which("npm"):
+        if node_ver < (22, 19, 0):
+            results["hyperframes_npm"] = f"skipped_node_v{node_ver[0]}.{node_ver[1]}"
+        elif not hf_nm.exists():
+            npm_bin = shutil.which("npm")
+            npx_bin = shutil.which("npx.cmd") or shutil.which("npx")
+            assert npm_bin is not None
+            hproc = subprocess.run([npm_bin, "install"], cwd=str(hf_dir), capture_output=True, text=True, check=False)
+            results["hyperframes_npm"] = "installed" if hproc.returncode == 0 else "failed"
+            if hproc.returncode == 0 and npx_bin:
+                subprocess.run([npx_bin, "hyperframes", "config", "set", "telemetry", "false"], cwd=str(hf_dir), capture_output=True, check=False)
+                subprocess.run([npx_bin, "hyperframes", "browser", "ensure"], cwd=str(hf_dir), capture_output=True, check=False)
+        else:
+            results["hyperframes_npm"] = "already_present"
     return results
+
+
+def _node_version_tuple() -> Tuple[int, int, int]:
+    nb = shutil.which("node")
+    if not nb:
+        return (0, 0, 0)
+    try:
+        r = subprocess.run([nb, "-v"], capture_output=True, text=True, timeout=5, check=False)
+        m = re.match(r"v?(\d+)\.(\d+)\.(\d+)", (r.stdout or "").strip())
+        if m:
+            return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except Exception:
+        pass
+    return (0, 0, 0)
 
 
 def check_environment(workspace: Path) -> Dict[str, Any]:
@@ -135,7 +173,10 @@ def check_environment(workspace: Path) -> Dict[str, Any]:
     ffprobe_path = shutil.which("ffprobe")
     node_path = shutil.which("node")
     npm_path = shutil.which("npm")
+    node_ver = _node_version_tuple()
     remotion_nm = (workspace / "remotion-studio" / "node_modules").exists()
+    hf_nm = (workspace / "hyperframes-studio" / "node_modules" / "hyperframes").exists()
+    hf_ready = (node_ver >= (22, 19, 0)) and hf_nm
 
     raw_cfg_draft = str((cfg.get("capcut") or {}).get("draft_root", "")).strip()
     local_override_path = workspace / "config.local.json"
@@ -210,6 +251,12 @@ def check_environment(workspace: Path) -> Dict[str, Any]:
         "reason": "Verify Epidemic Sound MCP tools are available in the active session for SFX sourcing (--sfx-dir).",
         "action": "If Epidemic Sound MCP is not connected, remind user to connect it in Antigravity MCP Manager or provide an SFX folder.",
     })
+    if not hf_ready:
+        optional_recs.append({
+            "key": "hyperframes",
+            "reason": f"HyperFrames engine inactive (node=v{node_ver[0]}.{node_ver[1]}, hf_node_modules={hf_nm}); falling back cleanly to Remotion.",
+            "action": "Upgrade Node.js to >=22.19 and run `0_preflight_setup.py --auto-install` to unlock HyperFrames GSAP/Canvas templates.",
+        })
 
     ready = py_ok and required_pkgs_ok and bool(ffmpeg_path) and bool(ffprobe_path) and bool(node_path) and remotion_nm and (capcut_root is not None)
     return {
@@ -226,8 +273,11 @@ def check_environment(workspace: Path) -> Dict[str, Any]:
             "ffmpeg": ffmpeg_path,
             "ffprobe": ffprobe_path,
             "node": node_path,
+            "node_version": f"v{node_ver[0]}.{node_ver[1]}.{node_ver[2]}",
             "npm": npm_path,
             "remotion_node_modules": remotion_nm,
+            "hyperframes_ready": hf_ready,
+            "hyperframes_node_modules": hf_nm,
         },
         "capcut": {
             "detected": capcut_root is not None,
