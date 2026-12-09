@@ -407,7 +407,6 @@ def export_capcut_project(
                 and (
                     pacing_mode in ("sleep", "reflective")
                     or in_calm_intro
-                    or beat["scene"] not in PURE_STOCK_SCENES
                     or next_scene not in PURE_STOCK_SCENES
                 )
             )

@@ -198,7 +198,7 @@ export function renderSignalCurve(spec, theme) {
         ctx.font = "600 28px 'Inter', sans-serif";
         ctx.textAlign = "center";
         ctx.fillStyle = THEME.secondary;
-        ctx.fillText(MILESTONE, mx, my - 38);
+        ctx.fillText(MILESTONE, mx, Math.max(plotT + 22, my - 56));
       }
 
       // Live pulsing beacon at curve tip

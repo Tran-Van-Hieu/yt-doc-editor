@@ -739,6 +739,8 @@ def _ingest_external_voice(
 
         if beat_wav and beat_wav.exists():
             speech_dur = ffprobe_duration(beat_wav)
+            if pacing_mode not in ("sleep", "reflective") and not beat.get("hook_montage") and speech_dur > 8.0:
+                pause_after = max(pause_after, round(min(1.45, speech_dur * 0.082), 2))
             concat_files.append(beat_wav)
             total_beat_dur = speech_dur + pause_after
             if pause_after > 0.02:

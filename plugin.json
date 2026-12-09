@@ -1,7 +1,7 @@
 {
   "name": "yt-doc-editor",
   "displayName": "YouTube Documentary Editor",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Portable self-contained YouTube documentary pure video editor (CapCut PC): auto-discovers CapCut Drafts, supports 7 Intro Styles, enforces 4K-first / min-1080p Wow quality on the first 3 intro stock shots, pairs minimalist GSAP/Canvas HyperFrames templates with Remotion fallback, aligns verbatim scripts + continuous/split voiceovers via offline faster-whisper, separates user/Gemini-Web BGM from Epidemic Sound MCP SFX, and delivers a 6-Gate QC verified CapCut draft + clean .srt.",
   "logo": "./assets/logo.svg",
   "suggestedPrompts": [

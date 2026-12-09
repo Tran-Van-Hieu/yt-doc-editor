@@ -149,7 +149,11 @@ def render_selective_clips(timeline_path: Path, manifest_path: Path) -> Dict[str
         )
         if hf_tpl and (req_engine == "hyperframes" or beat["scene"] in HYPERFRAMES_SCENES):
             if hf_ok:
-                bg_img = (remotion_dir / "public" / beat["mediaFile"]) if beat.get("mediaFile") else None
+                bg_img = (
+                    (remotion_dir / "public" / beat["mediaFile"])
+                    if (beat.get("mediaFile") and beat.get("mediaType") == "image")
+                    else None
+                )
                 out_hf = render_hyperframes_beat(
                     {**beat, "id": bid, "duration_sec": beat["duration_sec"]},
                     episode_id=ep_id,

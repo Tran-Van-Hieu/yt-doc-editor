@@ -236,8 +236,9 @@ def fetch_single(
     for attempt in range(16):
         if is_intro_wow:
             stages = [
-                (preferred_provider, {preferred_provider} if preferred_provider else {"local_custom", "pixabay_video", "pexels", "nasa_media"}, search_used | failed_ids),
-                (None, {"local_custom", "pixabay_video", "pexels", "nasa_media"}, search_used | failed_ids),
+                (preferred_provider, {preferred_provider} if preferred_provider else {"local_custom", "pixabay_video", "pexels"}, search_used | failed_ids),
+                (None, {"local_custom", "pixabay_video", "pexels"}, search_used | failed_ids),
+                (None, {"nasa_media"}, search_used | failed_ids),
                 (None, {"pixabay_photo", "wikimedia_commons", "openverse"}, search_used | failed_ids),
                 (None, None, search_used | failed_ids),
                 (None, None, exhausted | failed_ids),

@@ -1,4 +1,4 @@
-# YouTube Documentary Pure Video Editor Rules (`yt-doc-editor` v4.0.0)
+# YouTube Documentary Pure Video Editor Rules (`yt-doc-editor` v4.0.1)
 
 Enforce these post-production rules on any Windows or macOS machine:
 

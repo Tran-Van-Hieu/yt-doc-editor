@@ -23,7 +23,10 @@
     "cartoon", "anime", "plush", "toy", "costume", "pet", "cat", "dog", "indoor",
     "living room", "sofa", "city", "neon", "christmas", "party", "ai generated",
     "wallpaper", "green screen", "chroma key", "chroma", "greenscreen", "isolated",
-    "white background", "transparent background", "zoo cage", "circus"
+    "white background", "transparent background", "zoo cage", "zoo", "enclosure",
+    "circus", "aquarium", "exhibit", "cows", "cattle", "livestock", "dairy", "farm",
+    "barn", "horse", "sheep", "clay figure", "characters", "nectar feeder",
+    "bird feeder", "beekeeping", "winding road", "asphalt", "buildings", "sled", "carrot"
   ],
   "setting_locks": {
     "savanna_wild": {

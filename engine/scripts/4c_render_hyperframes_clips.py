@@ -102,11 +102,14 @@ def render_hyperframes_beat(
         "bgImage": bg_abs,
     }
 
+    tpl_file = HF_DIR / "templates" / f"{tpl_name}.mjs"
+    tpl_stat = [tpl_file.stat().st_size, int(tpl_file.stat().st_mtime)] if tpl_file.exists() else []
     cache_payload: Dict[str, Any] = {
         "design_version": "v4_hf_minimal",
         "episode_id": episode_id,
         "beat_id": bid,
         "fps": fps,
+        "tpl_stat": tpl_stat,
         "spec": spec,
     }
     if bg_image_path and bg_image_path.exists():

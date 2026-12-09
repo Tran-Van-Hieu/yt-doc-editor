@@ -3,7 +3,7 @@ name: yt-doc-post-production
 description: Self-contained portable CapCut PC documentary editor skill: auto-discovers CapCut on any Windows/macOS machine, supports 7 Intro Styles, enforces 4K-first / min-1080p Wow quality on the first 3 intro stock shots, pairs minimalist GSAP/Canvas HyperFrames graphics with Remotion fallback, aligns verbatim .txt scripts + continuous/split voiceovers via offline faster-whisper + silencedetect, keeps user/Gemini-Web BGM separate from Epidemic Sound MCP SFX, and delivers an 8-track CapCut draft + clean .srt verified by 6 QC gates and 100% contact-sheet review.
 ---
 
-# YouTube Documentary Pure Video Editing Playbook (`yt-doc-editor` v4.0.0)
+# YouTube Documentary Pure Video Editing Playbook (`yt-doc-editor` v4.0.1)
 
 ## Phase 0 — Cross-Machine Detection & Preflight Setup (Always Run First on a New Machine)
 

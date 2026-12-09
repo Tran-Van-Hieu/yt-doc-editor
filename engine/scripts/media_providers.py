@@ -551,7 +551,12 @@ class NasaMediaProvider(BaseProvider):
                 title_lower = str(data.get("title", "")).lower()
                 if any(
                     bad in title_lower
-                    for bad in ("live", "interview", "briefing", "q&a", "panel", "podcast", "town hall", "this week", "axiom", "crew return")
+                    for bad in (
+                        "live", "interview", "briefing", "q&a", "panel", "podcast",
+                        "town hall", "this week", "axiom", "crew return",
+                        "artist concept", "artist's concept", "illustration", "diagram",
+                        "location of", "infographic", "chart", "poster",
+                    )
                 ):
                     continue
                 if hits_blacklist(title_lower, exclude_tags) or not matches_whitelist(title_lower, require_any_tags):

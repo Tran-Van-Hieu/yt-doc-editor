@@ -1,4 +1,4 @@
-# Quy trình Chuẩn v4.0.0 — YouTube Documentary Pure Post-Production Studio (Portable CapCut PC + Minimalist HyperFrames Edition)
+# Quy trình Chuẩn v4.0.1 — YouTube Documentary Pure Post-Production Studio (Portable CapCut PC + Minimalist HyperFrames Edition)
 
 Hệ thống hậu kỳ thuần túy chạy đa máy (Windows / macOS): tự động dò thư mục CapCut PC, tự chuẩn hóa & cắt voice bằng `faster-whisper` offline + `silencedetect`, tự động chọn **1 trong 7 kiểu mở đầu (`intro_style`)**, bắt buộc **3 stock đầu tiên trong Intro đạt chuẩn 4K ưu tiên / tối thiểu Full HD 1080p**, kết hợp đồ họa **Minimalist HyperFrames (`hyperframes@0.10.25`) + Broadcast Remotion**, stock miễn phí, Hero ảnh/video Gemini, SFX từ Epidemic Sound MCP và xuất thẳng **Project CapCut PC + file `.srt` sạch** sau 6-Gate QC + soi 100% khung hình.
 
